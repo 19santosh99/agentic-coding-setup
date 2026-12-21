@@ -12,6 +12,8 @@ jobs:
         run: bash -n scripts/bootstrap.sh scripts/verify.sh
       - name: Docs links resolve
         run: python3 scripts/check-docs.py
+      - name: Context token budget
+        run: python3 scripts/context-budget.py
       - name: Bootstrap smoke test (never overwrites)
         run: |
           tmp="$(mktemp -d)"

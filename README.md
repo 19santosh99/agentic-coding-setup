@@ -150,6 +150,9 @@ Protocol and source tiers:
 - **Memory is a file.** Learned rules live in AGENTS.md, pruned like dead code.
 - **Human owns judgment** — architecture, trade-offs, shipping. Agents own
   legwork, verification, and first drafts.
+- **Context is a budget.** Always-loaded overhead ~1k tokens, master
+  prompt ~2.1k; measured by `scripts/context-budget.py`, rules in
+  [`docs/token-budget.md`](docs/token-budget.md).
 - **Least privilege.** Sandboxes on, secrets never in prompts or repo,
   destructive commands always confirmed.
 

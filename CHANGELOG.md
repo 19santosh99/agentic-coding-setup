@@ -1,4 +1,8 @@
 # Changelog
+## 2026-12-21 (token budget awareness)
+- Added docs/token-budget.md + scripts/context-budget.py: measured
+  context overhead, budgets (always-loaded ≤2k, master ≤3k), fan-out
+  and skill-pruning rules. Master prompt + AGENTS template updated.
 ## 2026-12-21 (live loop test fixes)
 - Live end-to-end test (rate limiter, scratch project): review caught a
   Major unbounded-memory defect green tests missed; judge SHIP 4/5.

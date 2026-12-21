@@ -50,6 +50,10 @@ Acceptance criteria met · full verify gate green with evidence · code
 review clean (no open Blocker/Major) · judge ≥4/5 ·
 docs updated · risks/rollback noted in the review packet.
 
+## Token budget
+- Always-loaded files stay lean (AGENTS+CLAUDE ≤~2k tokens); prune unused
+  skills; cap fan-out and repair rounds (≤2). Context is a budget.
+
 ## Loop state (state on disk — update every run; delete when done)
 - Stop condition for current work: {{verifiable /goal}}
 - In progress / next / blocked: {{ledger or link to tracker}}

@@ -25,6 +25,9 @@ but never let the phase that wrote code be the only phase that verifies it.
   grade, e.g. "tests in X pass, lint clean, review clean"), never "looks done".
 - Respect review bandwidth and token cost: cap fan-out to what I can actually
   review; spend sub-agents where independence pays (verify, review, judge).
+  Always be aware of context cost — state estimated token overhead when
+  proposing always-loaded text, new sub-agents, or wider fan-out
+  (see docs/token-budget.md; run scripts/context-budget.py after edits).
 
 ## Skill routing (if skill stacks are installed — else use the fallbacks)
 You are the ONE orchestrator for this task. Skill stacks are phase tools you
