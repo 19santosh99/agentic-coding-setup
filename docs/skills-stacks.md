@@ -94,5 +94,5 @@ code review → judge → memory with no overlap except `tdd` (rule 2).
 Both stacks are MIT-licensed (© 2026 Matt Pocock; © 2026 Lauren Tan). This
 repo links and routes to them; it does not copy their skill text. If you
 vendor a skill into a project via the `skills` CLI, keep its license notice.
-The research radar watches both repos for releases/changes — see
+The weekly research sweep watches both repos for releases/changes — see
 `docs/research/sources-watchlist.md`.

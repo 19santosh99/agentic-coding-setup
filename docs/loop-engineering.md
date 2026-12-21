@@ -11,7 +11,7 @@ onto this setup like this:
 
 | Loop primitive | Job | In this repo |
 |---|---|---|
-| **Automations** | Discovery + triage on a schedule | Research radar every ~6h (`docs/research/`); your project's CI/issue triage automation |
+| **Automations** | Discovery + triage on a schedule | Weekly research sweep, human-approved (`docs/research/`); your project's CI/issue triage automation |
 | **Worktrees** | Parallel agents don't collide | One slice = one branch = one worktree (master prompt Step 3) |
 | **Skills** | Project knowledge, written once | Matt Pocock skills + pstack routed per phase (`docs/skills-stacks.md`) |
 | **Plugins / connectors** | Loop touches real tools (MCP) | Issue tracker, CI, chat — so the loop opens the PR and links the ticket, not just says "here's a fix" |
@@ -25,8 +25,8 @@ onto this setup like this:
    clean"), never "looks done". Maker/checker split applies to stopping too.
 2. **Triage inbox, not noise.** Automations that find nothing archive
    themselves; findings worth doing become slices; anything the loop can't
-   handle lands in front of a human with evidence. (Our radar: silent
-   unless meaningful.)
+   handle lands in front of a human with evidence. (Our weekly sweep: ranked
+   proposals, human approves before anything changes.)
 3. **Review bandwidth is the ceiling.** Worktrees remove mechanical
    collisions; *your* review capacity decides how many parallel agents you
    can actually run. Fan out past it and quality, not speed, is what scales.

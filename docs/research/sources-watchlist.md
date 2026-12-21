@@ -1,4 +1,4 @@
-# Sources watchlist — always-on trend radar
+# Sources watchlist — weekly research sweep
 
 The research automation sweeps these every run. Community signal (X, Reddit,
 HN, reels) is for *discovery*; a template/prompt change needs corroboration

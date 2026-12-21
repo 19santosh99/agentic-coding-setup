@@ -14,8 +14,9 @@ domain modeling, spec→tickets, TDD, two-axis code review) and
 [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan
 ("poteto-mode": 22 rigorous playbooks, parallel subagents, verification
 skills — also in xAI's official Grok Build marketplace).
-A research radar re-checks the ecosystem **every ~6 hours** and improves
-this repo only on evidence. Nothing reaches a human unverified.
+A weekly research sweep re-checks the ecosystem and proposes improvements
+with evidence — the repo changes only after human approval. Nothing reaches
+a human unverified.
 
 This is [loop engineering](docs/loop-engineering.md): don't prompt agents
 turn by turn — design the system (automations, worktrees, skills,
@@ -113,14 +114,15 @@ Small task? Same loop in miniature. **Scale the ceremony, never the gate.**
 | [`docs/sde2-amazon.md`](docs/sde2-amazon.md) | SDE II backend tailoring (generic, no internal info) |
 | [`docs/research/`](docs/research/) | Dated, sourced research notes from the radar |
 
-## Always-on research radar
+## Weekly research, human-approved
 
-Every ~6 hours an automation sweeps primary sources (Anthropic, OpenAI,
+Once a week an automation sweeps primary sources (Anthropic, OpenAI,
 agents.md, MCP, vendor changelogs), Hacker News and GitHub trending, and
-community signal on X, Reddit, and dev reels — then improves templates
-**only** when a primary source or a reproducible test warrants it, commits,
-pushes, and reports only meaningful changes. Hype alone never changes a
-template. Protocol and source tiers:
+community signal on X, Reddit, and dev reels — then proposes ranked
+improvements with evidence and asks what to build. Templates change
+**only** after human approval, and only when a primary source or a
+reproducible test warrants it. Hype alone never changes a template.
+Protocol and source tiers:
 [`docs/research/README.md`](docs/research/README.md) ·
 [`docs/research/sources-watchlist.md`](docs/research/sources-watchlist.md).
 

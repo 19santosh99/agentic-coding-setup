@@ -1,4 +1,7 @@
 # Changelog
+## 2026-12-21 (weekly, approval-gated research)
+- Research cadence changed from every ~6 hours to weekly, and repo
+  improvements now require explicit human approval before landing.
 ## 2026-12-21 (loop engineering)
 - Added `docs/loop-engineering.md` after Addy Osmani's essay: five loop
   primitives + state mapped to this repo, verifiable stop conditions,

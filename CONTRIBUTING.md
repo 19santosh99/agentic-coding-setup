@@ -26,5 +26,5 @@ This repo practices what it preaches: Build & Verify, with evidence.
 4. Update `CHANGELOG.md`; research-backed changes also add a dated note in
    `docs/research/` with source URLs.
 
-The research radar (every ~6 hours) may land small evidence-backed updates
-directly on `main`; human PRs go through review as above.
+The weekly research sweep proposes evidence-backed updates; they land on
+`main` only after maintainer approval. Human PRs go through review as above.
