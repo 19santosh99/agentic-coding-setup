@@ -1,4 +1,8 @@
 # Changelog
+## 2026-12-21 (research scope broadened)
+- Weekly research scope explicitly covers all AI developments that can
+  improve software development workflows, not only Matt Pocock skills
+  and pstack. Watchlist expanded: labs/models, workflow tooling, SDLC.
 ## 2026-12-21 (weekly, approval-gated research)
 - Research cadence changed from every ~6 hours to weekly, and repo
   improvements now require explicit human approval before landing.

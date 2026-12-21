@@ -1,5 +1,10 @@
 # Sources watchlist — weekly research sweep
 
+Scope: **all** the latest AI developments that can improve software
+development workflows — models, coding agents, IDEs, skills, MCP, evals,
+AI code review, spec-driven development, context/memory, testing, CI/CD,
+security, cost routing, local models, and the research behind them.
+Matt Pocock's skills and pstack are two valued inputs, not the boundary.
 The research automation sweeps these every run. Community signal (X, Reddit,
 HN, reels) is for *discovery*; a template/prompt change needs corroboration
 from a primary source or a reproducible test in this repo. Hype alone never
@@ -11,6 +16,13 @@ changes the setup.
 - agents.md standard, MCP spec + changelog
 - Google (Gemini CLI / Jules), Cursor, GitHub Copilot, Windsurf, Aider,
   OpenHands, SWE-agent — changelogs and release notes
+- Labs/models: Meta, xAI (Grok Build), DeepSeek, Mistral, Qwen and any new
+  frontier or open model with coding relevance — capability, context,
+  pricing, tool-use changes
+- Workflow tooling: spec-driven dev (Spec Kit, Kiro), AI code review,
+  test generation, CI/CD agents, MCP servers/ecosystem, context/memory
+  tools, sandbox/worktree infra, observability + eval platforms,
+  security/prompt-injection defenses, local-model runtimes
 - Benchmarks/evals: SWE-bench, Terminal-Bench, Aider polyglot, LLM-judge
   research (arXiv), eval methodology write-ups
 
@@ -37,6 +49,9 @@ changes the setup.
   seeded this repo) — extract the technique, verify it, never copy verbatim
 
 ## What counts as an improvement
+- Anything across the SDLC — planning, coding, review, testing, debugging,
+  docs, deployment, incident work — that measurably improves speed, quality,
+  cost, or reliability for a backend SDE II
 - New capability worth adopting (subagents, hooks, skills, memory, worktrees,
   sandboxing, evals) with a concrete diff to templates/prompts/scripts
 - A default that changed or broke upstream (config keys, CLI flags, pricing)

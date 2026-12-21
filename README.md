@@ -116,9 +116,12 @@ Small task? Same loop in miniature. **Scale the ceremony, never the gate.**
 
 ## Weekly research, human-approved
 
-Once a week an automation sweeps primary sources (Anthropic, OpenAI,
-agents.md, MCP, vendor changelogs), Hacker News and GitHub trending, and
-community signal on X, Reddit, and dev reels — then proposes ranked
+Once a week an automation sweeps **all** the latest AI developments that
+can improve software development workflows — models, coding agents, IDEs,
+skills, MCP, evals, AI code review, spec-driven development, testing,
+CI/CD, security, cost routing — across primary sources, Hacker News and
+GitHub trending, and community signal on X, Reddit, and dev reels, then
+proposes ranked
 improvements with evidence and asks what to build. Templates change
 **only** after human approval, and only when a primary source or a
 reproducible test warrants it. Hype alone never changes a template.
