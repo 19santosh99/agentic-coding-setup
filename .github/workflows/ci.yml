@@ -1,0 +1,27 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shell syntax
+        run: bash -n scripts/bootstrap.sh scripts/verify.sh
+      - name: Docs links resolve
+        run: python3 scripts/check-docs.py
+      - name: Bootstrap smoke test (never overwrites)
+        run: |
+          tmp="$(mktemp -d)"
+          ./scripts/bootstrap.sh "$tmp"
+          test -f "$tmp/AGENTS.md"
+          test -f "$tmp/CLAUDE.md"
+          test -f "$tmp/prompts/00-master-prompt.md"
+          test -f "$tmp/.claude/agents/reviewer.md"
+          test -f "$tmp/docs/skills-stacks.md"
+          echo "sentinel" > "$tmp/AGENTS.md"
+          ./scripts/bootstrap.sh "$tmp" | grep -q "skip (exists): AGENTS.md"
+          grep -qx "sentinel" "$tmp/AGENTS.md"
+          echo "bootstrap ok: $(find "$tmp" -type f | wc -l) files, no overwrite"
