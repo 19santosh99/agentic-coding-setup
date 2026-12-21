@@ -113,7 +113,8 @@ Small task? Same loop in miniature. **Scale the ceremony, never the gate.**
 | [`prompts/00-master-prompt.md`](prompts/00-master-prompt.md) | **The universal master prompt** — any agent, skill-aware routing |
 | `prompts/01..05-*.md` | Bootstrap, feature, bugfix, code review, eval generation |
 | [`docs/skills-stacks.md`](docs/skills-stacks.md) | Matt Pocock + pstack: installs, phase map, conflict rules |
-| `templates/AGENTS.md` / `CLAUDE.md` | Repo instructions agents read automatically |
+| `templates/AGENTS.md` / `CLAUDE.md` | Repo instructions agents read automatically (bootstrap auto-fills stack/commands when detectable) |
+| `templates/LEDGER.md` / `.gitignore` | Loop state template + secret/artifact ignores, copied by bootstrap |
 | `templates/.claude/agents/*.md` | Subagents: orchestrator, worker, verifier, reviewer, judge, memory |
 | `templates/codex-config.md` | Codex config / sandbox / approval guidance |
 | `evals/` | Judge rubric + worked example cases |

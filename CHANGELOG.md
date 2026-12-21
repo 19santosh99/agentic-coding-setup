@@ -1,4 +1,17 @@
 # Changelog
+## 2026-12-21 (live loop test fixes)
+- Live end-to-end test (rate limiter, scratch project): review caught a
+  Major unbounded-memory defect green tests missed; judge SHIP 4/5.
+  Evidence: `docs/research/2026-12-21-live-loop-test.md`.
+- `verify.sh` no longer passes vacuously: root `test_*.py` detection,
+  unittest fallback without pytest, FAIL when zero checks ran.
+- Bootstrap copies `LEDGER.md` + `.gitignore`, prints the Claude Code
+  pstack route, and auto-fills AGENTS.md stack/commands when detectable
+  (only on the copy it just made).
+- `prompts/04-code-review.md`: Standards + Spec axes, ranked findings,
+  no rubric ending (judge owns scoring).
+- Master prompt: inline grill fallback; red phase prefers stub
+  assertions over import errors; zero-check PASS is a failure.
 ## 2026-12-21 (Phase 1 growth pack)
 - README hero: badges, social preview image, one-line install, 30-second
   demo, comparison vs superpowers/spec-kit/skills/pstack, FAQ, star history.

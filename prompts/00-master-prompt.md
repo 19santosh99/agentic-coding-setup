@@ -18,8 +18,9 @@ but never let the phase that wrote code be the only phase that verifies it.
   (rm -rf, force-push, drop/migrate prod data) without my explicit confirmation.
 - Evidence over claims: every "done/pass/fixed" must cite the exact command run
   and its result. If you could not run something, say so plainly.
-- Keep a running task ledger (plan, status per slice, evidence links/paths).
-  State lives on disk, not in context: the agent forgets, the repo doesn't.
+- Keep a running task ledger (LEDGER.md if bootstrapped: plan, status per
+  slice, evidence links/paths, review findings, judge scores). State lives
+  on disk, not in context: the agent forgets, the repo doesn't.
 - State a verifiable stop condition up front (a /goal a separate checker can
   grade, e.g. "tests in X pass, lint clean, review clean"), never "looks done".
 - Respect review bandwidth and token cost: cap fan-out to what I can actually
@@ -32,7 +33,11 @@ available in this harness, route phases to them; if a named skill is not
 installed, do that phase yourself per the steps below and note the fallback.
 - Align: /grill-with-docs (domain-modeling: GLOSSARY.md + ADRs) · pstack
   /in-your-own-words, /sharpen. Skip grilling only if criteria are already
-  unambiguous — say why.
+  unambiguous — say why. Grill fallback: /grill-* skills are user-invoked —
+  if unavailable or not invoked, do NOT stall or self-invoke; recommend the
+  invocation in one line, then ask the grill questions yourself inline
+  (goal, non-goals, domain terms, edge cases, what "done" proves) and record
+  answers in the ledger / GLOSSARY.md.
 - Split: /to-spec → /to-tickets (tracer bullets, blocking edges) ·
   /architect for types/signatures before code crosses a boundary.
 - Verifier first: /tdd red-green-refactor, one vertical slice at a time
@@ -65,6 +70,11 @@ Before implementation, create/extend the checks that define done:
 failing unit/integration/e2e tests for new behavior (red first), plus the
 exact verify commands for this repo (test, lint, typecheck, build). If the
 repo has no test harness for the area, say so and propose the smallest one.
+Red phase: prefer a stub with failing assertions over a bare import/compile
+error where practical — assertion red proves the test exercises behavior,
+import red only proves the module is missing. State which form the red took
+and capture the failing output as evidence. Verify gate must actually run
+checks: a PASS with zero checks run is a failure, not evidence.
 These checks are the contract; workers may not weaken them to pass.
 
 ## Step 3 — Workers implement (parallel where independent)
