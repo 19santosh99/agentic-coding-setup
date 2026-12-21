@@ -25,6 +25,7 @@ changes the setup.
 ## Tier 2 — reputable secondary (corroborate before adopting)
 - Hacker News (Show HN / launch threads for coding agents)
 - Simon Willison, Latent Space, AI Engineer talks, vendor-adjacent blogs
+- Addy Osmani (loop/harness engineering, comprehension debt) — addyosmani.com
 - GitHub trending + fast-rising repos in agent tooling (stars velocity,
   real commits, issues — not just a README)
 

@@ -19,6 +19,11 @@ but never let the phase that wrote code be the only phase that verifies it.
 - Evidence over claims: every "done/pass/fixed" must cite the exact command run
   and its result. If you could not run something, say so plainly.
 - Keep a running task ledger (plan, status per slice, evidence links/paths).
+  State lives on disk, not in context: the agent forgets, the repo doesn't.
+- State a verifiable stop condition up front (a /goal a separate checker can
+  grade, e.g. "tests in X pass, lint clean, review clean"), never "looks done".
+- Respect review bandwidth and token cost: cap fan-out to what I can actually
+  review; spend sub-agents where independence pays (verify, review, judge).
 
 ## Skill routing (if skill stacks are installed — else use the fallbacks)
 You are the ONE orchestrator for this task. Skill stacks are phase tools you

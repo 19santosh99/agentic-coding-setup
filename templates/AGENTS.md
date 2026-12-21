@@ -50,5 +50,10 @@ Acceptance criteria met · full verify gate green with evidence · code
 review clean (no open Blocker/Major) · judge ≥4/5 ·
 docs updated · risks/rollback noted in the review packet.
 
+## Loop state (state on disk — update every run; delete when done)
+- Stop condition for current work: {{verifiable /goal}}
+- In progress / next / blocked: {{ledger or link to tracker}}
+- Triage inbox: {{where automation findings land for a human}}
+
 ## Learned rules (memory — append dated, one line each; delete when stale)
 - {{YYYY-MM-DD: rule that would change future behavior, and why}}

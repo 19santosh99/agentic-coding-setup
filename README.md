@@ -17,6 +17,11 @@ skills — also in xAI's official Grok Build marketplace).
 A research radar re-checks the ecosystem **every ~6 hours** and improves
 this repo only on evidence. Nothing reaches a human unverified.
 
+This is [loop engineering](docs/loop-engineering.md): don't prompt agents
+turn by turn — design the system (automations, worktrees, skills,
+connectors, sub-agents, state on disk) that prompts them, with a verifiable
+stop condition and a human who stays the engineer.
+
 ```mermaid
 flowchart LR
   A[Align<br/>grill-with-docs] --> B[Split<br/>to-spec · to-tickets]
@@ -104,6 +109,7 @@ Small task? Same loop in miniature. **Scale the ceremony, never the gate.**
 | `scripts/verify.sh` | Stack-detecting verify gate |
 | `scripts/check-docs.py` | Relative-link checker (runs in CI) |
 | [`docs/workflow.md`](docs/workflow.md) | Roles, gates, repair rounds, when to go solo |
+| [`docs/loop-engineering.md`](docs/loop-engineering.md) | The five loop primitives + state, mapped to this repo (after Addy Osmani) |
 | [`docs/sde2-amazon.md`](docs/sde2-amazon.md) | SDE II backend tailoring (generic, no internal info) |
 | [`docs/research/`](docs/research/) | Dated, sourced research notes from the radar |
 

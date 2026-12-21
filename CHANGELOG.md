@@ -1,4 +1,10 @@
 # Changelog
+## 2026-12-21 (loop engineering)
+- Added `docs/loop-engineering.md` after Addy Osmani's essay: five loop
+  primitives + state mapped to this repo, verifiable stop conditions,
+  triage inbox, review-bandwidth/token-cost ceilings, comprehension-debt
+  and cognitive-surrender guardrails. Master prompt + AGENTS.md template
+  now carry stop-condition and loop-state sections.
 ## 2026-12-21 (skill stacks + code review)
 - Infused Matt Pocock skills + pstack (incl. Grok Build route) by routing,
   not vendoring: `docs/skills-stacks.md` install matrix + phase map +
