@@ -1,81 +1,142 @@
 # Agentic Coding Setup — Build & Verify
 
-A universal, copy-paste setup for working with coding agents (Claude Code,
-OpenAI Codex, or any agent that reads repo instructions) on **any project,
-any language**. It replaces prompt-by-prompt babysitting with a small
-multi-agent pipeline where nothing reaches you unverified.
+[![CI](https://github.com/19santosh99/agentic-coding-setup/actions/workflows/ci.yml/badge.svg)](https://github.com/19santosh99/agentic-coding-setup/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Inspired by the "How to code in 2027" reel by
-[@techie007.dev](https://www.instagram.com/reel/DhNHE-VBF8W/) (summarized in
-our own words in `docs/research/2026-12-21-initial-research.md`), and grounded
-in primary vendor docs (Anthropic, OpenAI) — see `docs/research/`.
+**Stop babysitting coding agents prompt-by-prompt. Run them like a team
+with a verifier, a code reviewer, a judge, and a memory — on any project, any language,
+in Claude Code, Codex, Cursor, or Grok Build.**
 
-## The 6-step Build & Verify loop
+One copy-paste master prompt installs the loop. Two best-in-class open
+skill stacks plug into it as phase tools:
+[Matt Pocock's skills](https://github.com/mattpocock/skills) (grilling,
+domain modeling, spec→tickets, TDD, two-axis code review) and
+[pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan
+("poteto-mode": 22 rigorous playbooks, parallel subagents, verification
+skills — also in xAI's official Grok Build marketplace).
+A research radar re-checks the ecosystem **every ~6 hours** and improves
+this repo only on evidence. Nothing reaches a human unverified.
 
-1. **Orchestrator splits the ask** into small, independently verifiable tasks
-   with explicit acceptance criteria, and writes a plan before code.
-2. **Verifier is built first**: failing tests / e2e checks / eval cases that
-   define "done" exist *before* implementation starts.
-3. **Workers implement in parallel**, each in its own git worktree/branch,
-   one task each, smallest change that passes.
-4. **Verifier runs everything**: unit + integration + e2e, lint, typecheck,
-   build. A worker never grades its own homework.
-5. **Judge scores against a rubric** (`evals/rubric.md`): correctness,
-   tests, simplicity, safety, docs. Below threshold → back to a worker with
-   the judge's specific findings, max 2 repair rounds, then escalate.
-6. **Human reviews verified output only** (diff + test evidence + score),
-   and a **memory step** writes durable lessons back into `AGENTS.md` /
-   `CLAUDE.md` so the next run starts smarter.
-
-## Quick start (60 seconds, any project)
-
-```bash
-# from this repo:
-./scripts/bootstrap.sh /path/to/your/project
-# copies AGENTS.md, CLAUDE.md, .claude/agents/*, prompts/, evals/ into it
-# (never overwrites existing files; prints what it skipped)
+```mermaid
+flowchart LR
+  A[Align<br/>grill-with-docs] --> B[Split<br/>to-spec · to-tickets]
+  B --> C[Verifier first<br/>failing tests = contract]
+  C --> D[Workers in parallel<br/>one slice · one worktree]
+  D --> E[Independent verify<br/>full gate re-run]
+  E --> R[Code review<br/>Standards + Spec · interrogate]
+  R --> F[Judge ≥ 4/5<br/>rubric · ship threshold]
+  F -->|below threshold| D
+  F --> G[Human packet<br/>diff + evidence + scores]
+  G --> H[Memory<br/>AGENTS.md learned rules]
+  H -.-> A
 ```
 
-Then open Claude Code / Codex in that project and paste
-[`prompts/00-master-prompt.md`](prompts/00-master-prompt.md), filling in the
-`{{TASK}}` block. That single prompt installs the whole loop for the session.
+## Quick start (60 seconds)
 
-No bootstrap? Just paste the master prompt — it is self-contained.
+```bash
+git clone https://github.com/19santosh99/agentic-coding-setup
+cd agentic-coding-setup
+./scripts/bootstrap.sh /path/to/your/project   # never overwrites; prints skips
+```
+
+Then open your agent in that project and paste
+[`prompts/00-master-prompt.md`](prompts/00-master-prompt.md) with the
+`{{TASK}}` block filled in. No bootstrap? Paste the master prompt alone —
+it is self-contained, with fallbacks when no skills are installed.
+
+### Add the skill stacks (optional, recommended — one route per agent)
+
+```bash
+# Matt Pocock skills
+claude plugin install mattpocock-skills@claude-plugins-official   # Claude Code
+codex plugin marketplace add mattpocock/skills && codex plugin add mattpocock-skills@mattpocock  # Codex
+npx skills@latest add mattpocock/skills -a <agent>                # Cursor/others, editable
+
+# pstack
+grok plugin install pstack --trust     # Grok Build (run `grok` once first)
+npx skills add backnotprop/pstack      # Codex/Pi/OpenCode/editable mirror
+# Cursor: /add-plugin pstack · Claude Code: /plugin install pstack@cursor-plugins
+```
+
+Full install matrix, phase map, and conflict rules (one orchestrator,
+one `tdd`, context budget): **[docs/skills-stacks.md](docs/skills-stacks.md)**.
+
+## The loop
+
+1. **Align & split** — goal, non-goals, slices with testable acceptance
+   criteria. `/grill-with-docs` builds the shared language (GLOSSARY + ADRs)
+   so the agent stops using 20 words where 1 will do.
+2. **Verifier first** — failing tests/checks define "done" *before*
+   implementation. Workers may not weaken the contract to pass it.
+3. **Workers in parallel** — one slice each, isolated worktree/branch,
+   smallest change that passes. `/implement-spec` or `/swarm`/`/arena`
+   when the frontier is wide.
+4. **Independent verification** — a non-author re-runs the full gate
+   (build, unit, integration, e2e, lint, typecheck) and reviews the diff
+   for scope creep and security. `/blast-radius` proves what else breaks.
+5. **Code review** — fresh-context reviewer, never the author, on two axes
+   kept separate: **Standards** (conventions, scope creep, smells) and
+   **Spec** (faithful to acceptance criteria, security, edge cases).
+   `/code-review` + `/interrogate` + `/blast-radius` when installed;
+   findings ranked Blocker/Major/Minor with file:line and a failure
+   scenario each. Green tests are necessary, not sufficient.
+6. **Judge** — scored 0–5 on correctness, tests, simplicity, safety, docs
+   ([`evals/rubric.md`](evals/rubric.md)). Ship only at ≥4 everywhere with
+   no open Blocker/Major findings; max 2 repair rounds, then escalate.
+7. **Human packet + memory** — one packet: summary, diff stat, evidence,
+   scores, risks/rollback. Durable lessons become one-line AGENTS.md rules
+   (`/retro`, `/correct`: make repeated mistakes impossible, not just noted).
+
+Small task? Same loop in miniature. **Scale the ceremony, never the gate.**
 
 ## What's in here
 
 | Path | What |
 |---|---|
-| `prompts/00-master-prompt.md` | **The universal master prompt** — paste into Claude Code, Codex, or any agent |
-| `prompts/01..05-*.md` | Bootstrap a project, feature, bugfix, code review, eval generation |
-| `templates/AGENTS.md` | Repo instructions Codex (and most agents) read automatically |
-| `templates/CLAUDE.md` | Claude Code memory file (imports AGENTS.md, adds Claude specifics) |
-| `templates/.claude/agents/*.md` | Claude Code subagents: orchestrator, worker, verifier, judge, memory |
-| `templates/codex-config.md` | Codex `config.toml` / sandbox / approval guidance |
-| `evals/` | Judge rubric + worked example eval cases |
-| `scripts/bootstrap.sh` | Copy the setup into any project |
-| `scripts/verify.sh` | Language-agnostic verify gate (detects stack, runs tests/lint/build) |
-| `docs/workflow.md` | The loop in detail: roles, gates, repair rounds, when to go solo |
-| `docs/sde2-amazon.md` | Tailoring for an SDE II backend role (generic, no internal info) |
-| `docs/research/` | Dated research notes with sources; updated daily by automation |
-| `CHANGELOG.md` | What changed and why |
+| [`prompts/00-master-prompt.md`](prompts/00-master-prompt.md) | **The universal master prompt** — any agent, skill-aware routing |
+| `prompts/01..05-*.md` | Bootstrap, feature, bugfix, code review, eval generation |
+| [`docs/skills-stacks.md`](docs/skills-stacks.md) | Matt Pocock + pstack: installs, phase map, conflict rules |
+| `templates/AGENTS.md` / `CLAUDE.md` | Repo instructions agents read automatically |
+| `templates/.claude/agents/*.md` | Subagents: orchestrator, worker, verifier, reviewer, judge, memory |
+| `templates/codex-config.md` | Codex config / sandbox / approval guidance |
+| `evals/` | Judge rubric + worked example cases |
+| `scripts/bootstrap.sh` | Copy the setup into any project (never overwrites) |
+| `scripts/verify.sh` | Stack-detecting verify gate |
+| `scripts/check-docs.py` | Relative-link checker (runs in CI) |
+| [`docs/workflow.md`](docs/workflow.md) | Roles, gates, repair rounds, when to go solo |
+| [`docs/sde2-amazon.md`](docs/sde2-amazon.md) | SDE II backend tailoring (generic, no internal info) |
+| [`docs/research/`](docs/research/) | Dated, sourced research notes from the radar |
 
-## Principles (the short version)
+## Always-on research radar
 
-- **Spec before code.** Acceptance criteria are testable statements, not vibes.
-- **Verifier ≠ author.** Separate context, separate agent, built first.
-- **Evidence over claims.** "Tests pass" means pasted command output / CI link.
-- **Small parallel slices.** Worktrees isolate workers; merge only verified work.
-- **Memory is a file, not a chat.** Rules learned go into AGENTS.md/CLAUDE.md,
-  pruned regularly; stale rules are bugs.
-- **Human owns judgment calls**: architecture, trade-offs, shipping. Agents
-  own legwork, verification, and first drafts.
-- **Least privilege.** Sandbox/approvals on, secrets never in prompts or repo,
+Every ~6 hours an automation sweeps primary sources (Anthropic, OpenAI,
+agents.md, MCP, vendor changelogs), Hacker News and GitHub trending, and
+community signal on X, Reddit, and dev reels — then improves templates
+**only** when a primary source or a reproducible test warrants it, commits,
+pushes, and reports only meaningful changes. Hype alone never changes a
+template. Protocol and source tiers:
+[`docs/research/README.md`](docs/research/README.md) ·
+[`docs/research/sources-watchlist.md`](docs/research/sources-watchlist.md).
+
+## Principles
+
+- **Spec before code.** Acceptance criteria are testable statements.
+- **Verifier ≠ author.** Separate context, built first, evidence over claims.
+- **Less, higher-quality code.** Small parallel slices; merge only verified work.
+- **Memory is a file.** Learned rules live in AGENTS.md, pruned like dead code.
+- **Human owns judgment** — architecture, trade-offs, shipping. Agents own
+  legwork, verification, and first drafts.
+- **Least privilege.** Sandboxes on, secrets never in prompts or repo,
   destructive commands always confirmed.
 
-## Daily research automation
+## Credits & license
 
-A scheduled job researches agentic-coding developments every morning
-(~8 AM ET), appends a dated note to `docs/research/`, improves templates
-only when evidence warrants, commits/pushes, and reports only meaningful
-changes. See `docs/research/README.md` for the protocol it follows.
+Inspired by [@techie007.dev](https://www.instagram.com/reel/DhNHE-VBF8W/)'s
+"How to code in 2027" reel (summarized in our own words in
+`docs/research/2026-12-21-initial-research.md`), grounded in Anthropic/OpenAI
+primary docs, and infused with
+[Matt Pocock's skills](https://github.com/mattpocock/skills) and
+[Lauren Tan's pstack](https://github.com/cursor/plugins/tree/main/pstack) —
+both MIT, linked and routed to, not copied. This repo is [MIT](LICENSE).
+Contributions welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) — evidence
+required, hype rejected.

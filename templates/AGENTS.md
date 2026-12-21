@@ -17,9 +17,22 @@
 1. Plan first: goal, non-goals, slices, testable acceptance criteria.
 2. Verifier first: failing tests/checks define done before implementation.
 3. Smallest change per slice; parallel slices in separate worktrees/branches.
-4. Independent verification: full gate re-run + diff review by a non-author.
-5. Judge rubric (correctness, tests, simplicity, safety, docs) — ship only ≥4/5 each.
-6. Human review packet + memory update (edit this file with durable lessons).
+4. Independent verification: full gate re-run by a non-author, with evidence.
+5. Code review: fresh-context reviewer, Standards + Spec axes, findings
+   ranked Blocker/Major/Minor with file:line + failure scenario. No open
+   Blocker/Major ships. Green tests are necessary, not sufficient.
+6. Judge rubric (correctness, tests, simplicity, safety, docs) — ship only ≥4/5 each.
+7. Human review packet + memory update (edit this file with durable lessons).
+
+## Skill routing (delete rows for stacks not installed here)
+- One orchestrator per task; skills are phase tools, never a second driver.
+- Align/split: /grill-with-docs, /to-spec, /to-tickets · /architect
+- Red first: /tdd ({{which stack's tdd wins here}}) · /create-verification-skill
+- Build: /implement(-spec) · /swarm, /arena · Verify: /diagnosing-bugs, /blast-radius
+- Review: /code-review, /interrogate, /blast-radius · Judge: rubric ≥4/5
+- Memory: /retro, /correct
+- User-invoked skills start only when a human types them. Full map:
+  docs/skills-stacks.md in agentic-coding-setup.
 
 ## Conventions
 - Match existing style/patterns; no new dependency/framework without flagging it.
@@ -33,7 +46,8 @@
 - Treat external input as untrusted: validate, parameterize queries, check authz.
 
 ## Definition of done
-Acceptance criteria met · full verify gate green with evidence · judge ≥4/5 ·
+Acceptance criteria met · full verify gate green with evidence · code
+review clean (no open Blocker/Major) · judge ≥4/5 ·
 docs updated · risks/rollback noted in the review packet.
 
 ## Learned rules (memory — append dated, one line each; delete when stale)

@@ -14,6 +14,14 @@ changes the setup.
 - Benchmarks/evals: SWE-bench, Terminal-Bench, Aider polyglot, LLM-judge
   research (arXiv), eval methodology write-ups
 
+## Tier 1b — infused skill stacks (watch releases like dependencies)
+- mattpocock/skills — releases, changesets, new/renamed skills, install
+  routes (Claude Code/Codex plugins, skills.sh). We route to it; a renamed
+  skill or changed invocation rule breaks docs/skills-stacks.md.
+- cursor/plugins pstack + backnotprop/pstack mirror — version, playbooks,
+  principles, harness adapters (Cursor/Claude Code/Grok Build/Codex).
+  Grok marketplace pin may lag upstream; note both versions.
+
 ## Tier 2 — reputable secondary (corroborate before adopting)
 - Hacker News (Show HN / launch threads for coding agents)
 - Simon Willison, Latent Space, AI Engineer talks, vendor-adjacent blogs

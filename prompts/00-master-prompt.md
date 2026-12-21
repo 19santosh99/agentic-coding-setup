@@ -20,6 +20,32 @@ but never let the phase that wrote code be the only phase that verifies it.
   and its result. If you could not run something, say so plainly.
 - Keep a running task ledger (plan, status per slice, evidence links/paths).
 
+## Skill routing (if skill stacks are installed — else use the fallbacks)
+You are the ONE orchestrator for this task. Skill stacks are phase tools you
+call, never a second driver. If Matt Pocock skills and/or pstack are
+available in this harness, route phases to them; if a named skill is not
+installed, do that phase yourself per the steps below and note the fallback.
+- Align: /grill-with-docs (domain-modeling: GLOSSARY.md + ADRs) · pstack
+  /in-your-own-words, /sharpen. Skip grilling only if criteria are already
+  unambiguous — say why.
+- Split: /to-spec → /to-tickets (tracer bullets, blocking edges) ·
+  /architect for types/signatures before code crosses a boundary.
+- Verifier first: /tdd red-green-refactor, one vertical slice at a time
+  (if both stacks' tdd exist: Matt Pocock's for features, pstack's for
+  cheap-local-test bug fixes). No test harness? /create-verification-skill.
+- Workers: /implement or /implement-spec frontier · /swarm for independent
+  slices, /arena when one attempt would lock in the wrong shape.
+- Verify: /diagnosing-bugs for failures (red loop first), /blast-radius
+  for what else breaks, /benchmark-checklist before reporting any number.
+- Code review (Step 5): /code-review (Standards + Spec axes, parallel
+  sub-agents) and/or /interrogate (only run-proven findings survive),
+  /blast-radius, /no-comments. Findings feed the judge scores in Step 6.
+- Memory: /retro + /correct — encode each repeated mistake at the highest
+  level that works (architecture > types > lint > test > docs).
+User-invoked skills (/grill-*, /to-spec, /poteto-mode) start only when the
+human types them; recommend, don't self-invoke. No skill's "done" overrides
+the verify gate or the judge threshold.
+
 ## Step 1 — Split (Orchestrator)
 Restate my ask as: goal, non-goals, constraints, unknowns. Break it into
 slices that are independently implementable and verifiable. For each slice:
@@ -45,22 +71,42 @@ verifier's tests except to fix a demonstrably wrong test (flagged explicitly).
 
 ## Step 4 — Independent verification
 A verifier that did not write the code re-runs the FULL gate from a clean
-state: build, unit, integration, e2e, lint, typecheck, plus a diff review for
-scope creep, security issues (injection, authz, secrets, unsafe deserialization),
-error handling, and backward compatibility. Report pass/fail per check with
-evidence. Any failure goes back to a worker with the exact failure output.
+state: build, unit, integration, e2e, lint, typecheck. Report pass/fail per
+check with evidence. Any failure goes back to a worker with the exact
+failure output. Green tests are necessary, not sufficient — Step 5 is next.
 
-## Step 5 — Judge scoring
-Score the verified result 0–5 on each: Correctness vs acceptance criteria,
-Test quality/coverage of the change, Simplicity & fit with codebase,
-Safety/security & failure modes, Docs/observability (logs, metrics, README).
-Overall = lowest score, not the average. Ship threshold: every dimension ≥4
-and no open verifier failures. Below threshold: one repair round with the
-judge's specific findings; max 2 rounds, then escalate to me with options.
+## Step 5 — Code review (independent, two axes, adversarial)
+A reviewer in fresh context — never the author — reviews the diff since the
+fixed point (merge-base / task start), on two axes kept separate so neither
+pollutes the other:
+- **Standards**: repo conventions + smell baseline — scope creep, dead code,
+  needless abstraction, error handling, concurrency/idempotency, backward
+  compatibility, comments that lie or restate code.
+- **Spec**: does it faithfully implement the acceptance criteria — missing
+  requirements, wrong behavior, edge cases, security (injection, authz,
+  secrets, unsafe deserialization), tests that would pass on the old code?
+Use /code-review if installed (parallel Standards/Spec sub-agents), plus
+/interrogate for adversarial multi-model review and /blast-radius for what
+else could break; else use prompts/04-code-review.md. Findings are ranked
+Blocker/Major/Minor with file:line and a concrete failure scenario each —
+only findings a run or a reading of the code proves; no manufactured nits,
+no style points the linter owns. Blockers/Majors go back to a worker;
+re-review the fix, don't just re-run tests. A clean diff reviewed honestly
+is a valid result: say "no findings" and show what was checked.
 
-## Step 6 — Human review packet + memory
+## Step 6 — Judge scoring
+Score the verified, reviewed result 0–5 on each: Correctness vs acceptance
+criteria, Test quality/coverage of the change, Simplicity & fit with
+codebase, Safety/security & failure modes, Docs/observability (logs,
+metrics, README). Overall = lowest score, not the average. Ship threshold:
+every dimension ≥4, no open verifier failures, no open Blocker/Major review
+findings. Below threshold: one repair round with the specific findings;
+max 2 rounds, then escalate to me with options.
+
+## Step 7 — Human review packet + memory
 Present ONE packet: summary of change, plan vs actual, diff stat, verify
-evidence, judge scores, risks/rollout/rollback notes, and open questions.
+evidence, code-review findings and their disposition, judge scores,
+risks/rollout/rollback notes, and open questions.
 Then propose memory updates: durable rules/lessons to add to AGENTS.md /
 CLAUDE.md (and stale rules to delete), each one line, only if it would change
 future behavior. Wait for my approval before merging/shipping anything.

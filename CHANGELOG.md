@@ -1,4 +1,15 @@
 # Changelog
+## 2026-12-21 (skill stacks + code review)
+- Infused Matt Pocock skills + pstack (incl. Grok Build route) by routing,
+  not vendoring: `docs/skills-stacks.md` install matrix + phase map +
+  conflict rules; skill routing in master prompt and AGENTS.md template;
+  bootstrap prints install options and copies the guide.
+- Code review is now an explicit loop step (Step 5, between verification
+  and judging): two-axis Standards/Spec review, adversarial pass, ranked
+  findings, re-review of fixes; new `reviewer` subagent template.
+- Team-ready polish: README rewrite (loop diagram, badges, quick start),
+  CI (shell syntax, docs links, bootstrap no-overwrite smoke test),
+  MIT LICENSE, CONTRIBUTING with the evidence bar.
 ## 2026-12-21 (later)
 - Repo published: github.com/19santosh99/agentic-coding-setup (public).
 - Research automation upgraded from daily to an always-on trend radar

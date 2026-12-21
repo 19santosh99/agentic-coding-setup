@@ -9,7 +9,8 @@ Roles, gates, and when NOT to use the full pipeline. Research basis:
 | Explorer | Codebase Q&A, impact analysis, summaries | No (read-only) |
 | Verifier (built first) | Acceptance/e2e tests from spec, before implementation; then full gate | Tests only |
 | Worker(s) | One slice, one worktree/branch, minimal diff | In worktree |
-| Judge/Reviewer | Fresh context, diff vs spec + rubric | No (read-only) |
+| Reviewer | Fresh context, two-axis code review (Standards + Spec), adversarial | No (read-only) |
+| Judge | Rubric scoring, ship/repair verdict | No (read-only) |
 | Memory curator | Proposes AGENTS.md rule diffs from failures/corrections | Proposes only |
 | Human | Approves spec for risky work, reviews packet, merges | Merge button |
 
@@ -28,9 +29,14 @@ roughly an order of magnitude more tokens — spend it where independence is rea
   verify command, budget.
 - G4 Deterministic verify: scripts/verify green locally + CI on clean checkout;
   evidence attached. Hooks enforce locally; CI + branch protection for real.
-- G5 Independent review + judge rubric; triage findings, reject gold-plating.
-- G6 Human merge: spec + evidence pack + diff summary + scores, not transcripts.
-- G7 Memory proposal: rule + motivating failure + review date; human merges.
+- G5 Code review: independent reviewer, Standards + Spec axes kept separate
+  (parallel sub-agents where available), /interrogate + /blast-radius for
+  adversarial coverage. Findings Blocker/Major/Minor with file:line and a
+  concrete failure scenario; only run-proven findings survive; triage and
+  reject gold-plating. Fixes are re-reviewed, not just re-tested.
+- G6 Judge rubric; ship only ≥4/5 each with no open Blocker/Major.
+- G7 Human merge: spec + evidence pack + review disposition + scores.
+- G8 Memory proposal: rule + motivating failure + review date; human merges.
 
 ## Deterministic vs advisory
 Prompts/AGENTS.md/CLAUDE.md are advisory — the model decides. Hooks, deny

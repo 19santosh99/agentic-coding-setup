@@ -8,7 +8,7 @@
 ## Claude Code specifics
 - Use subagents in `.claude/agents/` for the Build & Verify roles:
   orchestrator (plan/split), worker (one slice), verifier (independent gate),
-  judge (rubric scoring), memory (distill lessons into AGENTS.md).
+  reviewer (two-axis code review), judge (rubric scoring), memory (lessons).
 - Delegate exploration/search to subagents to keep the main context clean;
   ask them for conclusions + file paths, not raw dumps.
 - Prefer plan mode for large/irreversible changes; show the plan before edits.
