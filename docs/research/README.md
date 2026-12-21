@@ -19,3 +19,5 @@ Protocol for each run:
 Never copy article/reel transcripts verbatim — summarize with attribution.
 This repo is public: no secrets, no personal data, no employer-internal
 material, ever.
+Archive policy: notes older than 90 days move to `archive/` yearly;
+provenance stays, current docs stay lean.

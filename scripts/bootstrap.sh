@@ -80,12 +80,4 @@ echo
 echo "Done. Next: fill remaining AGENTS.md placeholders (or paste prompts/01-bootstrap-new-project.md"
 echo "into your agent), then paste prompts/00-master-prompt.md with your first task."
 echo
-echo "Optional skill stacks (one route per agent; see docs/skills-stacks.md):"
-echo "  Matt Pocock: claude plugin install mattpocock-skills@claude-plugins-official"
-echo "               codex plugin marketplace add mattpocock/skills"
-echo "               npx skills@latest add mattpocock/skills -a <agent>"
-echo "  pstack:      Claude Code: /plugin marketplace add cursor/plugins"
-echo "                            /plugin install pstack@cursor-plugins"
-echo "               grok plugin install pstack --trust   # Grok Build"
-echo "               npx skills add backnotprop/pstack     # Codex/Pi/editable"
-echo "               Cursor: /add-plugin pstack"
+echo "Optional skill stacks (Claude Code pstack: /plugin install pstack@cursor-plugins) — full matrix: docs/skills-stacks.md"

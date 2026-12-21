@@ -53,6 +53,4 @@ Verifier-first, code review as its own step, judge ≥4/5 to ship.
 Summary: Idempotency-Key on POST /payments, scoped to authenticated client.
 Diff: 6 files, +498 −11. Tests: 15 new incl. cross-client isolation, green.
 Review: 1 Major (auth-scoping hole, fixed + re-reviewed), 1 Minor.
-Judge: 5/5/4/5/4 — ship.
-Risks: none outstanding; rollback = revert middleware registration.
 ```

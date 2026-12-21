@@ -64,7 +64,4 @@ What happens, step by step:
 Summary: Idempotency-Key on POST /payments; replay/422/back-compat per spec.
 Diff: 6 files, +486 −12. Tests: 14 new, 412 total, all green (clean checkout).
 Review: 1 Major (fixed + re-reviewed), 1 Minor (comment aligned).
-Judge: 5/5/4/5/4 — ship.
-Risks: storage table growth bounded by 24h TTL + index; rollback = revert
-middleware registration only, table can stay.
 ```

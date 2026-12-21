@@ -2,30 +2,19 @@
 
 [![CI](https://github.com/19santosh99/agentic-coding-setup/actions/workflows/ci.yml/badge.svg)](https://github.com/19santosh99/agentic-coding-setup/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![GitHub stars](https://img.shields.io/github/stars/19santosh99/agentic-coding-setup?style=social)](https://github.com/19santosh99/agentic-coding-setup/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/19santosh99/agentic-coding-setup?style=social)](https://github.com/19santosh99/agentic-coding-setup/network/members)
 
 ![Agentic Coding Setup — Build & Verify](docs/assets/social-preview.png)
 
-**Stop babysitting coding agents prompt-by-prompt. Run them like a team
-with a verifier, a code reviewer, a judge, and a memory — on any project, any language,
-in Claude Code, Codex, Cursor, or Grok Build.**
+**For all developers, any stack, any agent. Stop babysitting coding
+agents prompt-by-prompt — run them like a team with a verifier, a code
+reviewer, a judge, and a memory, in Claude Code, Codex, Cursor, or Grok Build.**
 
-One copy-paste master prompt installs the loop. Two best-in-class open
-skill stacks plug into it as phase tools:
-[Matt Pocock's skills](https://github.com/mattpocock/skills) (grilling,
-domain modeling, spec→tickets, TDD, two-axis code review) and
-[pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan
-("poteto-mode": 22 rigorous playbooks, parallel subagents, verification
-skills — also in xAI's official Grok Build marketplace).
-A weekly research sweep re-checks the ecosystem and proposes improvements
-with evidence — the repo changes only after human approval. Nothing reaches
-a human unverified.
-
-This is [loop engineering](docs/loop-engineering.md): don't prompt agents
-turn by turn — design the system (automations, worktrees, skills,
-connectors, sub-agents, state on disk) that prompts them, with a verifiable
-stop condition and a human who stays the engineer.
+One copy-paste master prompt installs the loop; [Matt Pocock's
+skills](https://github.com/mattpocock/skills) and
+[pstack](https://github.com/cursor/plugins/tree/main/pstack) plug in as
+phase tools. This is [loop engineering](docs/loop-engineering.md): design
+the system that prompts agents, with a verifiable stop condition and a
+human who stays the engineer. Nothing reaches a human unverified.
 
 ```mermaid
 flowchart LR
@@ -49,62 +38,33 @@ One line, from your project root:
 git clone --depth 1 https://github.com/19santosh99/agentic-coding-setup /tmp/acs && /tmp/acs/scripts/bootstrap.sh .
 ```
 
-Or keep a checkout around (bootstrap never overwrites; it prints skips):
-
-```bash
-git clone https://github.com/19santosh99/agentic-coding-setup
-./agentic-coding-setup/scripts/bootstrap.sh /path/to/your/project
-```
-
-Then open your agent in that project and paste
-[`prompts/00-master-prompt.md`](prompts/00-master-prompt.md) with the
-`{{TASK}}` block filled in. No bootstrap? Paste the master prompt alone —
-it is self-contained, with fallbacks when no skills are installed.
+Bootstrap never overwrites (prints skips). Then paste
+[`prompts/00-master-prompt.md`](prompts/00-master-prompt.md) with
+`{{TASK}}` filled in — or paste it alone, it's self-contained.
 
 ### Add the skill stacks (optional, recommended — one route per agent)
 
+Claude Code route:
 ```bash
-# Matt Pocock skills
-claude plugin install mattpocock-skills@claude-plugins-official   # Claude Code
-codex plugin marketplace add mattpocock/skills && codex plugin add mattpocock-skills@mattpocock  # Codex
-npx skills@latest add mattpocock/skills -a <agent>                # Cursor/others, editable
-
-# pstack
-grok plugin install pstack --trust     # Grok Build (run `grok` once first)
-npx skills add backnotprop/pstack      # Codex/Pi/OpenCode/editable mirror
-# Cursor: /add-plugin pstack · Claude Code: /plugin install pstack@cursor-plugins
+claude plugin install mattpocock-skills@claude-plugins-official
+# inside Claude Code: /plugin marketplace add cursor/plugins
+#                     /plugin install pstack@cursor-plugins
 ```
-
-Full install matrix, phase map, and conflict rules (one orchestrator,
+Codex/Cursor/Grok routes, phase map, and conflict rules (one orchestrator,
 one `tdd`, context budget): **[docs/skills-stacks.md](docs/skills-stacks.md)**.
 
 ## The loop
 
-1. **Align & split** — goal, non-goals, slices with testable acceptance
-   criteria. `/grill-with-docs` builds the shared language (GLOSSARY + ADRs)
-   so the agent stops using 20 words where 1 will do.
-2. **Verifier first** — failing tests/checks define "done" *before*
-   implementation. Workers may not weaken the contract to pass it.
-3. **Workers in parallel** — one slice each, isolated worktree/branch,
-   smallest change that passes. `/implement-spec` or `/swarm`/`/arena`
-   when the frontier is wide.
-4. **Independent verification** — a non-author re-runs the full gate
-   (build, unit, integration, e2e, lint, typecheck) and reviews the diff
-   for scope creep and security. `/blast-radius` proves what else breaks.
-5. **Code review** — fresh-context reviewer, never the author, on two axes
-   kept separate: **Standards** (conventions, scope creep, smells) and
-   **Spec** (faithful to acceptance criteria, security, edge cases).
-   `/code-review` + `/interrogate` + `/blast-radius` when installed;
-   findings ranked Blocker/Major/Minor with file:line and a failure
-   scenario each. Green tests are necessary, not sufficient.
-6. **Judge** — scored 0–5 on correctness, tests, simplicity, safety, docs
-   ([`evals/rubric.md`](evals/rubric.md)). Ship only at ≥4 everywhere with
-   no open Blocker/Major findings; max 2 repair rounds, then escalate.
-7. **Human packet + memory** — one packet: summary, diff stat, evidence,
-   scores, risks/rollback. Durable lessons become one-line AGENTS.md rules
-   (`/retro`, `/correct`: make repeated mistakes impossible, not just noted).
+1. **Align & split** — goal, non-goals, slices with testable criteria.
+2. **Verifier first** — failing tests define "done" before implementation.
+3. **Workers in parallel** — one slice each, isolated worktree/branch.
+4. **Independent verification** — non-author re-runs the full gate.
+5. **Code review** — fresh-context reviewer, Standards + Spec axes, ranked findings; green tests are necessary, not sufficient.
+6. **Judge** — rubric 0–5 ([`evals/rubric.md`](evals/rubric.md)); ship only ≥4 with no open Blocker/Major, max 2 repair rounds.
+7. **Human packet + memory** — summary, diff, evidence, scores, rollback; lessons become AGENTS.md rules.
 
 Small task? Same loop in miniature. **Scale the ceremony, never the gate.**
+Detail: [`docs/workflow.md`](docs/workflow.md).
 
 ## What's in here
 
@@ -120,41 +80,28 @@ Small task? Same loop in miniature. **Scale the ceremony, never the gate.**
 | `evals/` | Judge rubric + worked example cases |
 | `scripts/bootstrap.sh` | Copy the setup into any project (never overwrites) |
 | `scripts/verify.sh` | Stack-detecting verify gate |
-| `scripts/check-docs.py` | Relative-link checker (runs in CI) |
+| `scripts/check-docs.py` / `context-budget.py` | Link checker + token-budget gate (CI) |
+| [`docs/token-budget.md`](docs/token-budget.md) | Measured context overhead + budget rules |
 | [`docs/workflow.md`](docs/workflow.md) | Roles, gates, repair rounds, when to go solo |
 | [`docs/loop-engineering.md`](docs/loop-engineering.md) | The five loop primitives + state, mapped to this repo (after Addy Osmani) |
-| [`docs/sde2-amazon.md`](docs/sde2-amazon.md) | SDE II backend tailoring (generic, no internal info) |
 | [`examples/`](examples/README.md) | Same task end-to-end in Claude Code, Codex, Cursor, Grok Build |
 | [`docs/research/`](docs/research/) | Dated, sourced research notes from the weekly sweep |
 
 ## Weekly research, human-approved
 
-Once a week an automation sweeps **all** the latest AI developments that
-can improve software development workflows — models, coding agents, IDEs,
-skills, MCP, evals, AI code review, spec-driven development, testing,
-CI/CD, security, cost routing — across primary sources, Hacker News and
-GitHub trending, and community signal on X, Reddit, and dev reels, then
-proposes ranked
-improvements with evidence and asks what to build. Templates change
-**only** after human approval, and only when a primary source or a
-reproducible test warrants it. Hype alone never changes a template.
-Protocol and source tiers:
+Weekly sweep of AI developments for dev workflows; ranked improvements
+proposed with evidence, landing only after human approval. Protocol:
 [`docs/research/README.md`](docs/research/README.md) ·
 [`docs/research/sources-watchlist.md`](docs/research/sources-watchlist.md).
 
 ## Principles
 
-- **Spec before code.** Acceptance criteria are testable statements.
-- **Verifier ≠ author.** Separate context, built first, evidence over claims.
-- **Less, higher-quality code.** Small parallel slices; merge only verified work.
-- **Memory is a file.** Learned rules live in AGENTS.md, pruned like dead code.
-- **Human owns judgment** — architecture, trade-offs, shipping. Agents own
-  legwork, verification, and first drafts.
-- **Context is a budget.** Always-loaded overhead ~1k tokens, master
-  prompt ~2.1k; measured by `scripts/context-budget.py`, rules in
-  [`docs/token-budget.md`](docs/token-budget.md).
-- **Least privilege.** Sandboxes on, secrets never in prompts or repo,
-  destructive commands always confirmed.
+- **Spec before code; verifier ≠ author; less, higher-quality code.**
+- **Memory is a file** (AGENTS.md rules, pruned like dead code); **human
+  owns judgment**, agents own legwork and first drafts.
+- **Context is a budget** (~0.7k always-loaded, ~2.2k master prompt;
+  [`docs/token-budget.md`](docs/token-budget.md)). **Least privilege:**
+  sandboxes on, secrets never in prompts/repo, destructive commands confirmed.
 
 ## 30-second demo
 
@@ -192,42 +139,25 @@ routes to two of them:
 
 ## FAQ
 
-**Which agent do I need?** Any of Claude Code, Codex, Cursor, or Grok
-Build — the master prompt is self-contained and agent-agnostic. Worked
-examples for each: [`examples/`](examples/README.md).
+**Which agent? Do I need the skill stacks?** Any of Claude Code, Codex,
+Cursor, or Grok Build; stacks are optional (built-in fallbacks), one route
+per agent. Examples: [`examples/`](examples/README.md).
 
-**Do I need the skill stacks?** No. Every routed skill has a built-in
-fallback prompt. The stacks make phases sharper; the loop works without
-them. Install one route per agent (duplicates tax context).
+**Overkill for small tasks?** Scale the ceremony, never the gate — failing
+test first, fresh-eyes review, packet, just smaller
+([`docs/workflow.md`](docs/workflow.md)).
 
-**Isn't this overkill for small tasks?** Scale the ceremony, never the
-gate: a one-file fix still gets a failing test first, a fresh-eyes review,
-and a packet — just smaller. Solo mode guidance in
-[`docs/workflow.md`](docs/workflow.md).
-
-**What does it cost?** Sub-agents burn multiples of a single session.
-Spend independence where a second opinion pays (verify, review, judge),
-cap fan-out to what you can actually review, max 2 repair rounds. The
-loop doc has the budget rules: [`docs/loop-engineering.md`](docs/loop-engineering.md).
-
-**Does it phone home / need an account?** No. It's prompts, templates,
-and two shell scripts. Bootstrap never overwrites your files.
-
-## Star history
-
-[![Star History Chart](https://api.star-history.com/svg?repos=19santosh99/agentic-coding-setup&type=Date)](https://star-history.com/#19santosh99/agentic-coding-setup&Date)
-
-If this loop saves you one bad agent merge, a ⭐ helps other engineers
-find it. Issues, discussions, and evidence-backed PRs welcome.
+**What does it cost? Does it phone home?** No account, no phone-home —
+prompts, templates, and scripts (2 shell + 2 Python); bootstrap never
+overwrites. Token costs and budget rules:
+[`docs/token-budget.md`](docs/token-budget.md).
 
 ## Credits & license
 
 Inspired by [@techie007.dev](https://www.instagram.com/reel/DhNHE-VBF8W/)'s
-"How to code in 2027" reel (summarized in our own words in
-`docs/research/2026-12-21-initial-research.md`), grounded in Anthropic/OpenAI
-primary docs, and infused with
-[Matt Pocock's skills](https://github.com/mattpocock/skills) and
-[Lauren Tan's pstack](https://github.com/cursor/plugins/tree/main/pstack) —
-both MIT, linked and routed to, not copied. This repo is [MIT](LICENSE).
-Contributions welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) — evidence
+"How to code in 2027" reel, grounded in Anthropic/OpenAI primary docs,
+infused with [Matt Pocock's skills](https://github.com/mattpocock/skills)
+and [Lauren Tan's pstack](https://github.com/cursor/plugins/tree/main/pstack)
+— both MIT, routed to, not copied. This repo is [MIT](LICENSE);
+contributions welcome ([CONTRIBUTING.md](CONTRIBUTING.md)) — evidence
 required, hype rejected.

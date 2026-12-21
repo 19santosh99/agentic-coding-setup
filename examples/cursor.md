@@ -55,7 +55,4 @@ separate step before judging. Stop when tests pass + review clean.
 Summary: Idempotency-Key on POST /payments; replay re-mints signed URLs.
 Diff: 6 files, +470 −15. Tests: 16 new, full suite green, blast-radius clean.
 Review: 1 Major (expired signed URL on replay, fixed + re-reviewed), 1 Minor.
-Judge: 5/5/4/4/4 — ship.
-Risks: replay path now does one extra signing call; rollback = feature-flag
-the middleware off.
 ```

@@ -24,15 +24,9 @@
 6. Judge rubric (correctness, tests, simplicity, safety, docs) — ship only ≥4/5 each.
 7. Human review packet + memory update (edit this file with durable lessons).
 
-## Skill routing (delete rows for stacks not installed here)
-- One orchestrator per task; skills are phase tools, never a second driver.
-- Align/split: /grill-with-docs, /to-spec, /to-tickets · /architect
-- Red first: /tdd ({{which stack's tdd wins here}}) · /create-verification-skill
-- Build: /implement(-spec) · /swarm, /arena · Verify: /diagnosing-bugs, /blast-radius
-- Review: /code-review, /interrogate, /blast-radius · Judge: rubric ≥4/5
-- Memory: /retro, /correct
-- User-invoked skills start only when a human types them. Full map:
-  docs/skills-stacks.md in agentic-coding-setup.
+## Skill routing
+- One orchestrator per task; one `tdd` winner: {{stack}}. Phase map:
+  docs/skills-stacks.md (copied by bootstrap). User-invoked skills stay so.
 
 ## Conventions
 - Match existing style/patterns; no new dependency/framework without flagging it.
@@ -45,19 +39,11 @@
   without explicit human confirmation. Migrations/backfills need a rollback plan.
 - Treat external input as untrusted: validate, parameterize queries, check authz.
 
-## Definition of done
-Acceptance criteria met · full verify gate green with evidence · code
-review clean (no open Blocker/Major) · judge ≥4/5 ·
-docs updated · risks/rollback noted in the review packet.
-
 ## Token budget
-- Always-loaded files stay lean (AGENTS+CLAUDE ≤~2k tokens); prune unused
-  skills; cap fan-out and repair rounds (≤2). Context is a budget.
+- Always-loaded ≤~2k tokens; prune unused skills; fan-out/repairs ≤2.
 
-## Loop state (state on disk — update every run; delete when done)
-- Stop condition for current work: {{verifiable /goal}}
-- In progress / next / blocked: {{ledger or link to tracker}}
-- Triage inbox: {{where automation findings land for a human}}
+## Loop state
+- See LEDGER.md (stop condition, slices, evidence, next step).
 
 ## Learned rules (memory — append dated, one line each; delete when stale)
 - {{YYYY-MM-DD: rule that would change future behavior, and why}}

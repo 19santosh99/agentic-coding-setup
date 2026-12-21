@@ -55,3 +55,11 @@ integration; small slices keep them cheap.
 ## When to go solo
 Single-file, obvious, low-risk change: one agent, still with criteria + a
 failing check + verify evidence. Ceremony scales; the gate doesn't.
+
+## Where it pays off (any developer, any stack)
+- Design docs: verifier attacks failure modes, scaling math, rollback.
+- Service/API changes: contract tests first; judge checks compatibility,
+  idempotency, retry/timeout, error taxonomy.
+- Incidents: agent investigates (logs/metrics/timeline, ranked hypotheses);
+  human commands; postmortem becomes AGENTS.md rules + regression test.
+- Every packet: observability, canary/rollback, capacity/cost impact.

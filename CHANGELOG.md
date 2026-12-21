@@ -1,4 +1,10 @@
 # Changelog
+<!-- Policy: keep ~20 entries here; archive older by year. -->
+## 2026-12-21 (aggressive prune + for all developers)
+- Pruned duplication (loop/install tellings, FAQ, packets, star section);
+  always-loaded 1,074 → 682 tokens (−36%), README 233 → 163 lines.
+- Genericized: audience is all developers, any stack/agent; removed
+  company/role-tailored doc, folded universal lines into workflow.md.
 ## 2026-12-21 (token budget awareness)
 - Added docs/token-budget.md + scripts/context-budget.py: measured
   context overhead, budgets (always-loaded ≤2k, master ≤3k), fan-out

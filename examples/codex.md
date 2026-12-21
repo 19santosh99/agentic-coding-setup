@@ -58,7 +58,4 @@ mechanism.
 Summary: Idempotency-Key on POST /payments, race-safe via unique constraint.
 Diff: 7 files, +512 −9 (incl. migration). Tests: 15 new, full suite green.
 Review: 1 Blocker (race, fixed + concurrent test + re-reviewed), 1 Minor.
-Judge: 5/4/4/5/4 — ship.
-Risks: migration adds unique index — online-safe on Postgres; rollback =
-revert middleware, keep index.
 ```

@@ -51,7 +51,7 @@ changes the setup.
 ## What counts as an improvement
 - Anything across the SDLC — planning, coding, review, testing, debugging,
   docs, deployment, incident work — that measurably improves speed, quality,
-  cost, or reliability for a backend SDE II
+  cost, or reliability for developers generally
 - New capability worth adopting (subagents, hooks, skills, memory, worktrees,
   sandboxing, evals) with a concrete diff to templates/prompts/scripts
 - A default that changed or broke upstream (config keys, CLI flags, pricing)
@@ -63,5 +63,5 @@ changes the setup.
 - Prompt astrology with no test, "10x" claims with no evidence
 - Copying a viral setup wholesale without checking it against Tier 1
 - Bloating AGENTS.md — deterministic gates (tests/hooks/scripts) beat prose
-- Anything requiring Amazon-internal material, paid purchases, or secrets
-  in this public repo
+- Anything requiring employer-internal material, paid purchases, or
+  secrets in this public repo
