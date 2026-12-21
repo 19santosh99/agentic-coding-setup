@@ -1,4 +1,10 @@
 # Changelog
+## 2026-12-21 (Phase 1 growth pack)
+- README hero: badges, social preview image, one-line install, 30-second
+  demo, comparison vs superpowers/spec-kit/skills/pstack, FAQ, star history.
+- examples/: same idempotency task end-to-end in Claude Code, Codex,
+  Cursor, Grok Build (illustrative).
+- Community: issue/PR templates, Discussions enabled. Release v0.1.0.
 ## 2026-12-21 (research scope broadened)
 - Weekly research scope explicitly covers all AI developments that can
   improve software development workflows, not only Matt Pocock skills

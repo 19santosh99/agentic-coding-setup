@@ -2,6 +2,10 @@
 
 [![CI](https://github.com/19santosh99/agentic-coding-setup/actions/workflows/ci.yml/badge.svg)](https://github.com/19santosh99/agentic-coding-setup/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/19santosh99/agentic-coding-setup?style=social)](https://github.com/19santosh99/agentic-coding-setup/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/19santosh99/agentic-coding-setup?style=social)](https://github.com/19santosh99/agentic-coding-setup/network/members)
+
+![Agentic Coding Setup — Build & Verify](docs/assets/social-preview.png)
 
 **Stop babysitting coding agents prompt-by-prompt. Run them like a team
 with a verifier, a code reviewer, a judge, and a memory — on any project, any language,
@@ -39,10 +43,17 @@ flowchart LR
 
 ## Quick start (60 seconds)
 
+One line, from your project root:
+
+```bash
+git clone --depth 1 https://github.com/19santosh99/agentic-coding-setup /tmp/acs && /tmp/acs/scripts/bootstrap.sh .
+```
+
+Or keep a checkout around (bootstrap never overwrites; it prints skips):
+
 ```bash
 git clone https://github.com/19santosh99/agentic-coding-setup
-cd agentic-coding-setup
-./scripts/bootstrap.sh /path/to/your/project   # never overwrites; prints skips
+./agentic-coding-setup/scripts/bootstrap.sh /path/to/your/project
 ```
 
 Then open your agent in that project and paste
@@ -112,7 +123,8 @@ Small task? Same loop in miniature. **Scale the ceremony, never the gate.**
 | [`docs/workflow.md`](docs/workflow.md) | Roles, gates, repair rounds, when to go solo |
 | [`docs/loop-engineering.md`](docs/loop-engineering.md) | The five loop primitives + state, mapped to this repo (after Addy Osmani) |
 | [`docs/sde2-amazon.md`](docs/sde2-amazon.md) | SDE II backend tailoring (generic, no internal info) |
-| [`docs/research/`](docs/research/) | Dated, sourced research notes from the radar |
+| [`examples/`](examples/README.md) | Same task end-to-end in Claude Code, Codex, Cursor, Grok Build |
+| [`docs/research/`](docs/research/) | Dated, sourced research notes from the weekly sweep |
 
 ## Weekly research, human-approved
 
@@ -139,6 +151,70 @@ Protocol and source tiers:
   legwork, verification, and first drafts.
 - **Least privilege.** Sandboxes on, secrets never in prompts or repo,
   destructive commands always confirmed.
+
+## 30-second demo
+
+Task: *"Add an `Idempotency-Key` header to `POST /payments` so retries
+never double-charge."* Here's the loop earning its keep (illustrative,
+full versions per agent in [`examples/`](examples/README.md)):
+
+```text
+1 Align     "Replay byte-identical or re-serialized? Cache 5xx?" → ADR written
+2 Split     storage+expiry · middleware · concurrency guard
+3 Verifier  14 failing tests committed red = the contract
+4 Workers   3 slices in parallel worktrees, TDD until green
+5 Verify    clean checkout, full gate re-run: 412 tests ✓ lint ✓ types ✓
+6 Review    [Major] replay burns rate-limit quota → 429 instead of 201.
+            Fixed, re-reviewed. (Green tests would have shipped this.)
+7 Judge     correctness 5 · tests 5 · simplicity 4 · safety 5 · docs 4 → ship
+→ Packet    diff stat + evidence + findings + scores + rollback, one screen
+→ Memory    AGENTS.md += "Replay short-circuits before rate limiting."
+```
+
+You review one packet, not 400 lines of agent transcript.
+
+## How this relates to the big repos
+
+Positioning, not a benchmark — these are complements, and this setup
+routes to two of them:
+
+| Repo | What it is | Relationship |
+|---|---|---|
+| [obra/superpowers](https://github.com/obra/superpowers) | Skills-based agent methodology | Alternative methodology; pick one driver per task |
+| [github/spec-kit](https://github.com/github/spec-kit) | Spec-driven development toolkit | Fits our Align/Split steps if you want heavier specs |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | Composable engineering skills | **Plugged in** — grilling, TDD, two-axis review per phase |
+| [pstack](https://github.com/cursor/plugins/tree/main/pstack) | Rigorous playbooks (poteto-mode) | **Plugged in** — swarm/arena/interrogate per phase |
+| **This repo** | The orchestrating loop | Verifier-first contract, explicit code-review step, judge gate, human packet, memory — agent-agnostic, routes to the stacks above |
+
+## FAQ
+
+**Which agent do I need?** Any of Claude Code, Codex, Cursor, or Grok
+Build — the master prompt is self-contained and agent-agnostic. Worked
+examples for each: [`examples/`](examples/README.md).
+
+**Do I need the skill stacks?** No. Every routed skill has a built-in
+fallback prompt. The stacks make phases sharper; the loop works without
+them. Install one route per agent (duplicates tax context).
+
+**Isn't this overkill for small tasks?** Scale the ceremony, never the
+gate: a one-file fix still gets a failing test first, a fresh-eyes review,
+and a packet — just smaller. Solo mode guidance in
+[`docs/workflow.md`](docs/workflow.md).
+
+**What does it cost?** Sub-agents burn multiples of a single session.
+Spend independence where a second opinion pays (verify, review, judge),
+cap fan-out to what you can actually review, max 2 repair rounds. The
+loop doc has the budget rules: [`docs/loop-engineering.md`](docs/loop-engineering.md).
+
+**Does it phone home / need an account?** No. It's prompts, templates,
+and two shell scripts. Bootstrap never overwrites your files.
+
+## Star history
+
+[![Star History Chart](https://api.star-history.com/svg?repos=19santosh99/agentic-coding-setup&type=Date)](https://star-history.com/#19santosh99/agentic-coding-setup&Date)
+
+If this loop saves you one bad agent merge, a ⭐ helps other engineers
+find it. Issues, discussions, and evidence-backed PRs welcome.
 
 ## Credits & license
 

@@ -1,0 +1,23 @@
+name: Improvement proposal
+description: A technique, skill, or workflow change worth adopting — with evidence
+labels: [enhancement]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What should change?
+      description: The concrete diff to templates/prompts/scripts/docs you have in mind.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Primary source link, benchmark, or a reproducible test. Hype alone never changes a template here.
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoff
+    attributes:
+      label: Trade-offs
+      description: Context cost, complexity, what it replaces or conflicts with.

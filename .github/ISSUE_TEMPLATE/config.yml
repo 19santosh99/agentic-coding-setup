@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Discussions — questions, setups, show-and-tell
+    url: https://github.com/19santosh99/agentic-coding-setup/discussions
+    about: Ask how to adapt the loop to your stack, or share your setup.

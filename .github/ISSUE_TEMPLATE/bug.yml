@@ -1,0 +1,23 @@
+name: Bug report
+description: Something in the setup, scripts, or docs is broken
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Exact command/prompt, agent + version, and the output you got vs expected.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction
+      description: Smallest steps or a scratch project that shows it. Evidence beats adjectives.
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agent
+      options: [Claude Code, Codex, Cursor, Grok Build, Other]
