@@ -7,10 +7,10 @@ taxes every session; every sub-agent multiplies contexts per task.
 
 | Piece | ~Tokens | When paid |
 |---|---:|---|
-| AGENTS.md template | 581 | Every session |
+| AGENTS.md template | 750 | Every session |
 | CLAUDE.md template | 101 | Every session |
-| Master prompt | 2,174 | When pasted |
-| Subagent definitions | 150–300 each | When spawned |
+| Master prompt | 2,987 | When pasted |
+| Subagent definitions | 158–516 each | When spawned |
 | skills-stacks.md | 2,126 | When read |
 | Installed skill metadata | 5,000–15,000 | Both stacks, until invoked |
 | Invoked skill body | 1,000–5,000 each | On use |
@@ -24,7 +24,7 @@ invoked; the 5,000–15,000-token row above is the standing estimate for
 that metadata at this scale, paid every session whether you use the
 skills or not. Prune unused skills; install the promoted set.
 
-Our loop alone: ~2.9k tokens before task + codebase (~2% of 200k).
+Our loop alone: ~3.8k tokens before task + codebase (~2% of 200k).
 Both full skill stacks: ~5–10% before work starts. The dominant cost is
 loop fan-out — workers + reviewer + judge are several full contexts.
 

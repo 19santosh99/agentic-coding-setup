@@ -38,7 +38,9 @@ One line, from your project root:
 git clone --depth 1 https://github.com/19santosh99/agentic-coding-setup /tmp/acs && /tmp/acs/scripts/bootstrap.sh .
 ```
 
-Bootstrap never overwrites (prints skips). Then paste
+Bootstrap installs a new workflow and preserves existing project instructions.
+Existing workflow copies need an explicit [update](docs/workflow-updates.md).
+Then paste
 [`prompts/00-master-prompt.md`](prompts/00-master-prompt.md) with
 `{{TASK}}` filled in — or paste it alone, it's self-contained.
 
@@ -83,7 +85,8 @@ Detail: [`docs/workflow.md`](docs/workflow.md).
 | `templates/.claude/agents/*.md` | Subagents: orchestrator, worker, verifier, reviewer, judge, memory |
 | `templates/codex-config.md` | Codex config / sandbox / approval guidance |
 | `evals/` | Judge rubric + worked example cases |
-| `scripts/bootstrap.sh` | Copy the setup into any project (never overwrites) |
+| `scripts/bootstrap.sh` | Install the workflow without overwriting existing files |
+| [`scripts/workflow.py`](scripts/workflow.py) | Explicit updates with ownership, merge checks, and recovery; [usage](docs/workflow-updates.md) |
 | `scripts/verify.sh` | Stack-detecting verify gate |
 | `scripts/check-docs.py` / `context-budget.py` | Link checker + token-budget gate (CI) |
 | [`docs/token-budget.md`](docs/token-budget.md) | Measured context overhead + budget rules |
@@ -104,7 +107,7 @@ proposed with evidence, landing only after human approval. Protocol:
 - **Spec before code; verifier ≠ author; less, higher-quality code.**
 - **Memory is a file** (AGENTS.md rules, pruned like dead code); **human
   owns judgment**, agents own legwork and first drafts.
-- **Context is a budget** (~0.7k always-loaded, ~2.2k master prompt;
+- **Context is a budget** (~0.9k always-loaded, ~3.0k master prompt;
   [`docs/token-budget.md`](docs/token-budget.md)). **Least privilege:**
   sandboxes on, secrets never in prompts/repo, destructive commands confirmed.
 
@@ -153,8 +156,8 @@ test first, fresh-eyes review, packet, just smaller
 ([`docs/workflow.md`](docs/workflow.md)).
 
 **What does it cost? Does it phone home?** No account, no phone-home —
-prompts, templates, and scripts (2 shell + 2 Python); bootstrap never
-overwrites. Token costs and budget rules:
+prompts, templates, and local scripts. Bootstrap preserves existing files;
+updates are explicit and stop on unresolved conflicts. Token costs and budget rules:
 [`docs/token-budget.md`](docs/token-budget.md).
 
 ## Credits & license

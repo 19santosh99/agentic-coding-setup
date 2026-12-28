@@ -1,5 +1,20 @@
 # Changelog
 <!-- Policy: keep ~20 entries here; archive older by year. -->
+## 2026-12-28 (workflow updates and acceptance contracts)
+- Added explicit project-local install/update commands with recorded ownership,
+  three-way merges, preflight conflict checks, and interrupted-update recovery.
+  Project instructions, verification commands, and ledger history stay project-owned.
+- Added sourced acceptance criteria with stable IDs. Resume now corrects generated
+  summary drift and repairs authorized task regressions against the original contract.
+- Added CLI lifecycle regression tests and [update instructions](docs/workflow-updates.md).
+## 2026-12-28 (task state and evidence)
+- Added slice ownership and dependencies, resumable task state, and evidence
+  identities to the existing ledger and workflow.
+- Aligned prompts and review roles on actual independence and current evidence.
+  Missing, pending, and stale results cannot satisfy a required gate.
+- Bootstrap now includes `docs/workflow.md` and preserves existing copies.
+- Recorded [public sources and validation limits](docs/research/2026-12-28-workflow-state.md).
+  These are workflow instructions, not a new scheduler or agent runtime.
 ## 2026-12-28 (fresh-workspace test fixes: install order, gitignore, skill cost)
 - Install order documented everywhere routes appear: pstack FIRST, Matt
   Pocock SECOND — in a shared skills directory `tdd`/`teach` collisions
