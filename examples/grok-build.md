@@ -15,7 +15,11 @@ cd /path/to/payments-api && grok
 
 pstack is in xAI's official Grok Build marketplace; commands are
 namespaced, e.g. `/pstack:poteto-mode`. The bootstrapped `AGENTS.md`
-carries the loop rules and skill routing.
+carries the loop rules and skill routing. Adding Matt Pocock's skills
+too? Install them second — pstack first, Matt Pocock second. Both ship
+`tdd`/`teach`: shared-directory collisions resolve silently by install
+order, plugin copies coexist namespaced; declare your preferred `tdd`
+in AGENTS.md ([docs/skills-stacks.md](../docs/skills-stacks.md)).
 
 ## The run
 

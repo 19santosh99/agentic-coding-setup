@@ -9,11 +9,20 @@ taxes every session; every sub-agent multiplies contexts per task.
 |---|---:|---|
 | AGENTS.md template | 581 | Every session |
 | CLAUDE.md template | 101 | Every session |
-| Master prompt | 2,177 | When pasted |
+| Master prompt | 2,174 | When pasted |
 | Subagent definitions | 150–300 each | When spawned |
-| skills-stacks.md | 1,817 | When read |
+| skills-stacks.md | 2,126 | When read |
 | Installed skill metadata | 5,000–15,000 | Both stacks, until invoked |
 | Invoked skill body | 1,000–5,000 each | On use |
+
+Measured Dec 28, 2026 (fresh workspace, both stacks via the `skills`
+CLI): **97 SKILL.md files totaling 367KB** (37 Matt Pocock + 60 pstack
+as installed by that route; upstream counts differ — see
+docs/skills-stacks.md; full install incl. supporting files ~6.0MB).
+Only each skill's metadata (name + description) loads per session until
+invoked; the 5,000–15,000-token row above is the standing estimate for
+that metadata at this scale, paid every session whether you use the
+skills or not. Prune unused skills; install the promoted set.
 
 Our loop alone: ~2.9k tokens before task + codebase (~2% of 200k).
 Both full skill stacks: ~5–10% before work starts. The dominant cost is

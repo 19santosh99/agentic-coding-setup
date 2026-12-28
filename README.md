@@ -44,11 +44,16 @@ Bootstrap never overwrites (prints skips). Then paste
 
 ### Add the skill stacks (optional, recommended — one route per agent)
 
-Claude Code route:
+Claude Code route — **pstack first, Matt Pocock second** (both ship
+`tdd`/`teach`; in a shared skills directory collisions resolve silently
+by install order, and as plugins both coexist namespaced — declare your
+preferred `tdd` in AGENTS.md; see docs/skills-stacks.md):
 ```bash
+# Phase 1 — inside Claude Code:
+#   /plugin marketplace add cursor/plugins
+#   /plugin install pstack@cursor-plugins
+# Phase 2 — exit Claude Code, then in your shell:
 claude plugin install mattpocock-skills@claude-plugins-official
-# inside Claude Code: /plugin marketplace add cursor/plugins
-#                     /plugin install pstack@cursor-plugins
 ```
 Codex/Grok routes, phase map, and conflict rules (one orchestrator,
 one `tdd`, context budget, MCP trust rules): **[docs/skills-stacks.md](docs/skills-stacks.md)**.

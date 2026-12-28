@@ -43,9 +43,9 @@ installed, do that phase yourself per the steps below and note the fallback.
   answers in the ledger / GLOSSARY.md.
 - Split: /to-spec → /to-tickets (tracer bullets, blocking edges) ·
   /architect for types/signatures before code crosses a boundary.
-- Verifier first: /tdd red-green-refactor, one vertical slice at a time
-  (if both stacks' tdd exist: Matt Pocock's for features, pstack's for
-  cheap-local-test bug fixes). No test harness? /create-verification-skill.
+- Verifier first: /tdd red-green-refactor, one vertical slice at a time.
+  Both stacks ship tdd/teach: use AGENTS.md's declared winner (default
+  Matt Pocock's). No test harness? /create-verification-skill.
 - Workers: /implement or /implement-spec frontier · /swarm for independent
   slices, /arena when one attempt would lock in the wrong shape.
 - Verify: /diagnosing-bugs for failures (red loop first), /blast-radius

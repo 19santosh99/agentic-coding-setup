@@ -8,9 +8,12 @@
 ```bash
 git clone https://github.com/19santosh99/agentic-coding-setup
 ./agentic-coding-setup/scripts/bootstrap.sh /path/to/payments-api
+# Both stacks? pstack FIRST, Matt Pocock SECOND. In a shared skills
+# directory tdd/teach collisions resolve silently by install order;
+# mixed/plugin routes coexist — declare the tdd winner in AGENTS.md.
+npx skills add backnotprop/pstack   # 1. pstack, editable mirror
 codex plugin marketplace add mattpocock/skills
-codex plugin add mattpocock-skills@mattpocock
-npx skills add backnotprop/pstack   # optional second stack, editable mirror
+codex plugin add mattpocock-skills@mattpocock   # 2. Matt Pocock
 cd /path/to/payments-api && codex
 ```
 

@@ -18,23 +18,23 @@ the stack(s) once per harness, and the master prompt / AGENTS.md template
 call the right skill at the right phase, with a built-in fallback when a
 skill isn't installed. That keeps this repo small, current, and honest.
 
-## Install (pick ONE route per agent — never both, or every skill doubles)
+## Install (one route per stack per agent — two routes for one stack doubles it)
 
-### Matt Pocock skills
-```bash
-# Claude Code (self-updating plugin)
-claude plugin install mattpocock-skills@claude-plugins-official
-# Codex (self-updating plugin)
-codex plugin marketplace add mattpocock/skills
-codex plugin add mattpocock-skills@mattpocock
-# Grok Build desktop / OpenCode / Windsurf / Pi / editable files (manual updates)
-npx skills@latest add mattpocock/skills -a <agent>   # include setup-matt-pocock-skills
-```
-Then run `/setup-matt-pocock-skills` once per repo (issue tracker, triage
-labels, docs layout). Claude Code plugin commands are prefixed, e.g.
-`/mattpocock-skills:grill-with-docs`.
+**Installing both stacks? pstack FIRST, Matt Pocock SECOND.** Both ship
+`tdd` and `teach`. Where both land in one shared skills directory (the
+`skills` CLI route, `.agents/skills/`), collisions resolve silently by
+install order — verified Dec 28, 2026 in a fresh workspace: installing
+pstack second overwrote Matt Pocock's copies (the lock file showed
+pstack as their source, no warning), so installing Matt Pocock last
+makes his `tdd`/`teach` the winners there, matching conflict rule 2.
+Plugin routes instead namespace commands (`/pstack:tdd`,
+`/mattpocock-skills:tdd`), so both coexist and order settles nothing —
+declare your preferred `tdd`/`teach` in AGENTS.md either way. Already
+installed in the opposite order into a shared directory? Check which
+stack owns `tdd`/`teach` (e.g. in `skills-lock.json`) and declare that
+actual winner in AGENTS.md rather than reinstalling blindly.
 
-### pstack
+### 1. pstack (install first)
 ```bash
 # Grok Build desktop (formerly Cursor)
 /add-plugin pstack
@@ -51,6 +51,20 @@ Install routes above are carried over from pre-rename Cursor docs
 Then run `/setup-pstack` (pick models/reasoning budget per role) and use
 `/poteto-mode` for rigorous tasks. In Claude Code it's `/pstack:poteto-mode`.
 Review any plugin before trusting it — `--trust` activates skills/hooks/MCP.
+
+### 2. Matt Pocock skills (install second)
+```bash
+# Claude Code (self-updating plugin)
+claude plugin install mattpocock-skills@claude-plugins-official
+# Codex (self-updating plugin)
+codex plugin marketplace add mattpocock/skills
+codex plugin add mattpocock-skills@mattpocock
+# Grok Build desktop / OpenCode / Windsurf / Pi / editable files (manual updates)
+npx skills@latest add mattpocock/skills -a <agent>   # include setup-matt-pocock-skills
+```
+Then run `/setup-matt-pocock-skills` once per repo (issue tracker, triage
+labels, docs layout). Claude Code plugin commands are prefixed, e.g.
+`/mattpocock-skills:grill-with-docs`.
 
 ## Phase map — which skill fires where in Build & Verify
 
@@ -71,10 +85,13 @@ Review any plugin before trusting it — `--trust` activates skills/hooks/MCP.
 1. **One orchestrator per task.** Either the Build & Verify master prompt,
    `/implement-spec`, or `/poteto-mode` drives — never two at once. The
    others become phase tools the driver calls.
-2. **One `tdd`, one `teach`.** Both stacks ship them. Keep the one from the
-   stack you installed as plugin; if you installed both stacks, prefer
-   Matt Pocock's `/tdd` for feature work (seams + mocking guidance) and
-   pstack's for cheap-local-test bug fixes, and say which in AGENTS.md.
+2. **One `tdd`, one `teach` — declared.** Both stacks ship them. In a
+   shared skills directory the later install silently wins, so install
+   pstack first, Matt Pocock second (see Install above); as plugins both
+   coexist namespaced. Either way declare the winner in AGENTS.md —
+   default preference: Matt Pocock's `/tdd` for feature work (seams +
+   mocking guidance). Installed opposite-order into a shared directory?
+   pstack's copies won; declare that actual winner.
 3. **User-invoked means user-invoked.** `/grill-*`, `/to-spec`,
    `/poteto-mode` etc. start only when a human types them. Model-invoked
    disciplines (`tdd`, `diagnosing-bugs`, `code-review`, principles) may be

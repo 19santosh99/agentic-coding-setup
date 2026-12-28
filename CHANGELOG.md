@@ -1,5 +1,18 @@
 # Changelog
 <!-- Policy: keep ~20 entries here; archive older by year. -->
+## 2026-12-28 (fresh-workspace test fixes: install order, gitignore, skill cost)
+- Install order documented everywhere routes appear: pstack FIRST, Matt
+  Pocock SECOND — in a shared skills directory `tdd`/`teach` collisions
+  resolve silently by install order (verified in a fresh workspace);
+  plugin copies coexist namespaced, so declare the preferred `tdd` in
+  AGENTS.md either way (opposite-order shared installs: declare the
+  actual winner).
+- `templates/.gitignore` now ignores `.agents/skills/` (installed skill
+  copies are reproducible from the tracked `skills-lock.json`).
+- Token budget doc carries the measured figure: both stacks via the
+  `skills` CLI = 97 SKILL.md, 367KB on disk, metadata paid per session
+  until invoked — prune unused skills. Always-loaded unchanged ~682,
+  master 2,177 → 2,174. Evidence: `docs/research/2026-12-28-weekly.md`.
 ## 2026-12-28 (weekly: defaults, stale harnesses, MCP trust, rubric, pins)
 - Pin model/effort explicitly (Claude Code 5.6 defaults + effort reset;
   Codex `--effort`); auto approval review != Step 5 code review.

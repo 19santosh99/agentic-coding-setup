@@ -80,4 +80,4 @@ echo
 echo "Done. Next: fill remaining AGENTS.md placeholders (or paste prompts/01-bootstrap-new-project.md"
 echo "into your agent), then paste prompts/00-master-prompt.md with your first task."
 echo
-echo "Optional skill stacks (Claude Code pstack: /plugin install pstack@cursor-plugins) — full matrix: docs/skills-stacks.md"
+echo "Optional skill stacks: install pstack FIRST, Matt Pocock SECOND (shared-dir tdd/teach collisions resolve by install order; declare winner in AGENTS.md) — full matrix: docs/skills-stacks.md"

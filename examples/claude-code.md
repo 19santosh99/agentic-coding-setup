@@ -8,6 +8,11 @@
 ```bash
 git clone https://github.com/19santosh99/agentic-coding-setup
 ./agentic-coding-setup/scripts/bootstrap.sh /path/to/payments-api
+# Adding pstack too? Phase 1, inside Claude Code: /plugin marketplace
+# add cursor/plugins, then /plugin install pstack@cursor-plugins.
+# Phase 2, after exiting, in your shell (below): Matt Pocock second.
+# Both ship tdd/teach; plugins namespace them, so declare your preferred
+# tdd in AGENTS.md — see ../docs/skills-stacks.md.
 claude plugin install mattpocock-skills@claude-plugins-official
 cd /path/to/payments-api && claude
 # inside Claude Code, once per repo:

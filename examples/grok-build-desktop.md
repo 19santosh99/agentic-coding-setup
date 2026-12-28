@@ -14,7 +14,11 @@ In the Grok Build desktop app (renamed from Cursor on Nov 30, 2026;
 `.cursor/` settings carry over, mentions are `@Build` since Dec 7):
 `/add-plugin pstack`, then open the project. The bootstrapped
 `AGENTS.md` declares the conflict rules — here, `/poteto-mode` is the one
-orchestrator for this task (never two drivers).
+orchestrator for this task (never two drivers). Adding Matt Pocock's
+skills too? Install them second — pstack first, Matt Pocock second.
+Both ship `tdd`/`teach`: shared-directory collisions resolve silently
+by install order, plugin copies coexist namespaced; declare your
+preferred `tdd` in AGENTS.md ([docs/skills-stacks.md](../docs/skills-stacks.md)).
 
 ## The run
 

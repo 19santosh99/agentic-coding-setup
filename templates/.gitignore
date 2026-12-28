@@ -23,6 +23,13 @@ target/
 *.class
 out/
 
+# Agent skills installed by the skills CLI — reproducible from the lock
+# file, so keep skills-lock.json tracked and ignore the installed copies.
+# WARNING: hand-authored project skills under .agents/skills/ are ignored
+# too — commit those with `git add -f` or add a negation exception below.
+.agents/skills/
+!skills-lock.json
+
 # OS / editor
 .DS_Store
 .idea/
