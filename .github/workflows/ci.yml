@@ -14,6 +14,8 @@ jobs:
         run: python3 scripts/check-docs.py
       - name: Context token budget
         run: python3 scripts/context-budget.py
+      - name: Workflow lifecycle tests
+        run: python3 -m unittest discover -s tests -v
       - name: Bootstrap smoke test (never overwrites)
         run: |
           tmp="$(mktemp -d)"
@@ -23,6 +25,7 @@ jobs:
           test -f "$tmp/prompts/00-master-prompt.md"
           test -f "$tmp/.claude/agents/reviewer.md"
           test -f "$tmp/docs/skills-stacks.md"
+          test -f "$tmp/docs/workflow.md"
           echo "sentinel" > "$tmp/AGENTS.md"
           ./scripts/bootstrap.sh "$tmp" | grep -q "skip (exists): AGENTS.md"
           grep -qx "sentinel" "$tmp/AGENTS.md"

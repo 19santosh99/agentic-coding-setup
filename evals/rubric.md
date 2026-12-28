@@ -1,10 +1,20 @@
 # Judge rubric
 Hard fails (any one = do not ship, regardless of scores):
-- Verify gate red, or no evidence (command + output) attached
+- Required verification lacks a current pass for the final artifact
+- Required independent review lacks a current clean result, or is author self-review
 - Frozen/verifier tests edited or weakened by the implementer
 - Secrets, prod data/credentials, force-push, or destructive commands touched
 - Spec non-goal violated / scope creep beyond the slice
 - Acceptance criterion with no runnable check
+- Contradiction between the Acceptance contract and goal, slice references, tests,
+  implementation, or summary
+
+Use the ledger's single Acceptance contract and its sources. Cite its revision/IDs
+in scoring and evidence. Later explicit user requirements and higher-priority
+instructions take precedence. Summaries and changed code are not amendments.
+Correct contradictory generated summaries against the contract. Do not invent a
+new requirement or weaken frozen tests to match a regression. Missing required
+iOS or other platform/tool checks remain unmet, regardless of scores.
 
 Score 0–5 each (ship only if every dimension ≥4):
 1. Correctness vs acceptance criteria, incl. edge cases
