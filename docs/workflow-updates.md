@@ -16,6 +16,10 @@ Install and update are distinct operations. Repeating an install preserves
 existing content. Use update to adopt a different workflow version. Dry runs
 perform the same preflight checks without writing project files or metadata.
 
+After updating, review the resulting diff and rerun project checks. A successful
+text merge does not establish semantic compatibility. Preserved custom prompts
+can exceed the project's context budget even when the stock package passes.
+
 ## Ownership
 
 The installer manages `prompts/*.md`, `.claude/agents/*.md`, `docs/workflow.md`,
