@@ -14,15 +14,19 @@
 - Run locally: `{{…}}`
 
 ## Workflow: Build & Verify (always)
-1. Plan first: goal, non-goals, slices, testable acceptance criteria.
-2. Verifier first: failing tests/checks define done before implementation.
-3. Smallest change per slice; parallel slices in separate worktrees/branches.
+Read project-root `docs/workflow.md` for dispatch, resume, evidence, and review rules.
+
+1. Plan first: one Acceptance contract in LEDGER.md, sourced criteria with stable
+   IDs and explicit provenance. Label assumptions; slices/checks reference IDs.
+2. Verifier first: define checks before implementation; red tests for behavior changes.
+3. Smallest change per ready slice; check dependencies and disjoint write ownership.
 4. Independent verification: full gate re-run by a non-author, with evidence.
 5. Code review: fresh-context reviewer, Standards + Spec axes, findings
    ranked Blocker/Major/Minor with file:line + failure scenario. No open
    Blocker/Major ships. Green tests are necessary, not sufficient.
+   Self-review leaves independence unmet; record actual review mode and limits.
 6. Judge rubric (correctness, tests, maintainability, safety, docs) — ship ≥4/5 each.
-7. Human review packet + memory update (edit this file with durable lessons).
+7. Human review packet + proposed durable memory updates.
 
 ## Skill routing
 - One orchestrator per task; one `tdd` winner: {{stack}}. Phase map:
@@ -43,7 +47,12 @@
 - Always-loaded ≤~2k tokens; prune unused skills; fan-out/repairs ≤2.
 
 ## Loop state
-- See LEDGER.md (stop condition, slices, evidence, next step).
+- Use LEDGER.md as the single task record. Reconcile it with current artifacts
+  and workers on resume, then validate summaries against its Acceptance contract.
+  Summaries cannot amend requirements. Preserve revisions for explicit user changes.
+  Repair task drift within authorized scope; preserve unrelated edits and ownership.
+  Later user requirements and higher-priority instructions prevail. Follow the
+  workflow for real conflicts. Only current evidence permits a pass.
 
 ## Learned rules (memory — append dated, one line each; delete when stale)
 - {{YYYY-MM-DD: rule that would change future behavior, and why}}
