@@ -1,5 +1,15 @@
 # Changelog
 <!-- Policy: keep ~20 entries here; archive older by year. -->
+## 2026-12-28 (weekly: defaults, stale harnesses, MCP trust, rubric, pins)
+- Pin model/effort explicitly (Claude Code 5.6 defaults + effort reset;
+  Codex `--effort`); auto approval review != Step 5 code review.
+- Jules winds down Dec 31, Cursor is Grok Build desktop (`@Build`): watchlist,
+  README, examples updated (cursor.md -> grok-build-desktop.md).
+- MCP-shipped skills = code: review/pin/least-privilege section added.
+- Judge rubric scores maintainability (modularity/duplication/complexity).
+- Pins refreshed (mattpocock main a4351dd, pstack 0.15.51); token table
+  corrected. Always-loaded unchanged ~682. Evidence:
+  `docs/research/2026-12-28-weekly.md`.
 ## 2026-12-21 (aggressive prune + for all developers)
 - Pruned duplication (loop/install tellings, FAQ, packets, star section);
   always-loaded 1,074 → 682 tokens (−36%), README 233 → 163 lines.

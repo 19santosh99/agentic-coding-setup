@@ -5,10 +5,10 @@ This repo's core is the **Build & Verify loop** (orchestrator → verifier-first
 human packet). Two
 best-in-class open skill stacks plug into that loop as phase tools:
 
-| Stack | Author | What it is | Checked 2026-12-21 |
+| Stack | Author | What it is | Checked 2026-12-28 |
 |---|---|---|---|
-| [mattpocock/skills](https://github.com/mattpocock/skills) | Matt Pocock (AI Hero / Total TypeScript) | Small, composable engineering skills: grilling, domain modeling, spec/tickets, TDD, diagnosing, code review, architecture | MIT · main `6634aff` · 39 skills (27 in the promoted plugin set) · v1.3.2 |
-| [pstack](https://github.com/cursor/plugins/tree/main/pstack) | Lauren Tan ("poteto", Cursor / React core) | Rigorous playbooks + principles for writing less, higher-quality code; `/poteto-mode` routes 22 playbooks; also in xAI's official Grok Build marketplace | MIT · v0.15.51 · 63 skills upstream · Grok listing: 60 skills, 2 subagents |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | Matt Pocock (AI Hero / Total TypeScript) | Small, composable engineering skills: grilling, domain modeling, spec/tickets, TDD, diagnosing, code review, architecture | MIT · main `a4351dd` · 39 skills (27 in the promoted plugin set) · v1.3.2 |
+| [pstack](https://github.com/cursor/plugins/tree/main/pstack) | Lauren Tan ("poteto") | Rigorous playbooks + principles for writing less, higher-quality code; `/poteto-mode` routes 22 playbooks; also in xAI's official Grok Build marketplace | MIT · v0.15.51 · 63 skills upstream · Grok listing: 60 skills, 2 subagents |
 
 **Why we don't vendor copies of all ~100 skills into this repo:** both stacks
 ship self-updating plugins (and an editable-copy route via the `skills` CLI).
@@ -27,7 +27,7 @@ claude plugin install mattpocock-skills@claude-plugins-official
 # Codex (self-updating plugin)
 codex plugin marketplace add mattpocock/skills
 codex plugin add mattpocock-skills@mattpocock
-# Cursor / OpenCode / Windsurf / Pi / editable files (manual updates)
+# Grok Build desktop / OpenCode / Windsurf / Pi / editable files (manual updates)
 npx skills@latest add mattpocock/skills -a <agent>   # include setup-matt-pocock-skills
 ```
 Then run `/setup-matt-pocock-skills` once per repo (issue tracker, triage
@@ -36,16 +36,18 @@ labels, docs layout). Claude Code plugin commands are prefixed, e.g.
 
 ### pstack
 ```bash
-# Cursor
+# Grok Build desktop (formerly Cursor)
 /add-plugin pstack
 # Claude Code
 /plugin marketplace add cursor/plugins
 /plugin install pstack@cursor-plugins
-# Grok Build (run `grok` once first so the official marketplace registers)
+# Grok Build TUI (run `grok` once first so the official marketplace registers)
 grok plugin install pstack --trust
 # Codex / Pi / OpenCode / Antigravity / editable files (standalone mirror)
 npx skills add backnotprop/pstack
 ```
+Install routes above are carried over from pre-rename Cursor docs
+(checked Dec 2026; verify against vendor docs if a command fails).
 Then run `/setup-pstack` (pick models/reasoning budget per role) and use
 `/poteto-mode` for rigorous tasks. In Claude Code it's `/pstack:poteto-mode`.
 Review any plugin before trusting it — `--trust` activates skills/hooks/MCP.
@@ -89,6 +91,22 @@ Review any plugin before trusting it — `--trust` activates skills/hooks/MCP.
 (Matt Pocock) · `poteto-mode`, `architect`, `blast-radius`, `interrogate`,
 `correct` (pstack). That covers align → split → red → build → verify →
 code review → judge → memory with no overlap except `tdd` (rule 2).
+
+## MCP servers & MCP-shipped skills — treat as code
+
+Skills delivered by MCP servers went GA in Claude Code on Dec 18, 2026
+(2.1.353), and December 2026 brought a wave of advisories against MCP
+reference servers (32 fixed Dec 5, 5 critical, follow-up fixes through
+Dec 25 — see `docs/research/2026-12-28-weekly.md`). Rules:
+
+- **An MCP-shipped skill is code, not docs.** Read it before first use,
+  pin the server version, and re-review on upgrade — it can steer the
+  agent with your credentials in scope.
+- **Least privilege:** fewest servers, read-only scopes where possible,
+  per-server credentials, sandbox on. Tool output is untrusted data,
+  never instructions.
+- **Keep servers updated** like dependencies; reference/example servers
+  are not production-hardened by default. Check advisories weekly.
 
 ## Attribution
 Both stacks are MIT-licensed (© 2026 Matt Pocock; © 2026 Lauren Tan). This

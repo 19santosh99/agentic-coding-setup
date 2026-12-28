@@ -1,4 +1,4 @@
-# Example: Cursor + pstack
+# Example: Grok Build desktop (formerly Cursor) + pstack
 
 > Illustrative walkthrough. Task and acceptance criteria: see
 > [examples/README.md](README.md).
@@ -10,7 +10,9 @@ git clone https://github.com/19santosh99/agentic-coding-setup
 ./agentic-coding-setup/scripts/bootstrap.sh /path/to/payments-api
 ```
 
-In Cursor: `/add-plugin pstack`, then open the project. The bootstrapped
+In the Grok Build desktop app (renamed from Cursor on Nov 30, 2026;
+`.cursor/` settings carry over, mentions are `@Build` since Dec 7):
+`/add-plugin pstack`, then open the project. The bootstrapped
 `AGENTS.md` declares the conflict rules — here, `/poteto-mode` is the one
 orchestrator for this task (never two drivers).
 
@@ -44,7 +46,7 @@ separate step before judging. Stop when tests pass + review clean.
    ```
 
    Fixed by re-minting on replay; test added; re-review clean.
-6. **Judge** — correctness 5, tests 5, simplicity 4, safety 4, docs 4.
+6. **Judge** — correctness 5, tests 5, maintainability 4, safety 4, docs 4.
 7. **Human packet + memory** — `/correct` turns the signed-URL lesson into
    a rule: "Never cache responses containing expiring signed fields
    without a re-mint step."

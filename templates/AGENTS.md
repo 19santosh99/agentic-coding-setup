@@ -21,7 +21,7 @@
 5. Code review: fresh-context reviewer, Standards + Spec axes, findings
    ranked Blocker/Major/Minor with file:line + failure scenario. No open
    Blocker/Major ships. Green tests are necessary, not sufficient.
-6. Judge rubric (correctness, tests, simplicity, safety, docs) — ship only ≥4/5 each.
+6. Judge rubric (correctness, tests, maintainability, safety, docs) — ship ≥4/5 each.
 7. Human review packet + memory update (edit this file with durable lessons).
 
 ## Skill routing

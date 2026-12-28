@@ -14,6 +14,12 @@ cd /path/to/payments-api && claude
 /setup-matt-pocock-skills
 ```
 
+Pin model + effort explicitly — defaults move (Dec 2026: Opus/Sonnet
+5.6 became defaults and saved effort reset to medium; check the vendor
+changelog). In Claude Code: `/model <id>` and `/effort high`, saved per
+model — re-check with `/effort status` after any default-model change,
+and do not assume a saved level carried over.
+
 Bootstrap copies `AGENTS.md`, `CLAUDE.md`, `.claude/agents/` (orchestrator,
 worker, verifier, reviewer, judge, memory), `prompts/`, and `evals/`.
 
@@ -53,7 +59,7 @@ What happens, step by step:
    ```
 
    Worker fixes the Major, reviewer re-reviews the fix (not just re-tests).
-6. **Judge** — correctness 5, tests 5, simplicity 4, safety 5, docs 4.
+6. **Judge** — correctness 5, tests 5, maintainability 4, safety 5, docs 4.
    Ship threshold met (≥4 everywhere, no open Blocker/Major).
 7. **Human packet + memory** — see below. `/retro` adds one AGENTS.md rule:
    "Idempotency replay must short-circuit before rate limiting."

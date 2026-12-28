@@ -7,7 +7,7 @@
 
 **For all developers, any stack, any agent. Stop babysitting coding
 agents prompt-by-prompt — run them like a team with a verifier, a code
-reviewer, a judge, and a memory, in Claude Code, Codex, Cursor, or Grok Build.**
+reviewer, a judge, and a memory, in Claude Code, Codex, or Grok Build (desktop or TUI).**
 
 One copy-paste master prompt installs the loop; [Matt Pocock's
 skills](https://github.com/mattpocock/skills) and
@@ -50,8 +50,8 @@ claude plugin install mattpocock-skills@claude-plugins-official
 # inside Claude Code: /plugin marketplace add cursor/plugins
 #                     /plugin install pstack@cursor-plugins
 ```
-Codex/Cursor/Grok routes, phase map, and conflict rules (one orchestrator,
-one `tdd`, context budget): **[docs/skills-stacks.md](docs/skills-stacks.md)**.
+Codex/Grok routes, phase map, and conflict rules (one orchestrator,
+one `tdd`, context budget, MCP trust rules): **[docs/skills-stacks.md](docs/skills-stacks.md)**.
 
 ## The loop
 
@@ -84,7 +84,7 @@ Detail: [`docs/workflow.md`](docs/workflow.md).
 | [`docs/token-budget.md`](docs/token-budget.md) | Measured context overhead + budget rules |
 | [`docs/workflow.md`](docs/workflow.md) | Roles, gates, repair rounds, when to go solo |
 | [`docs/loop-engineering.md`](docs/loop-engineering.md) | The five loop primitives + state, mapped to this repo (after Addy Osmani) |
-| [`examples/`](examples/README.md) | Same task end-to-end in Claude Code, Codex, Cursor, Grok Build |
+| [`examples/`](examples/README.md) | Same task end-to-end in Claude Code, Codex, Grok Build desktop + TUI |
 | [`docs/research/`](docs/research/) | Dated, sourced research notes from the weekly sweep |
 
 ## Weekly research, human-approved
@@ -140,7 +140,7 @@ routes to two of them:
 ## FAQ
 
 **Which agent? Do I need the skill stacks?** Any of Claude Code, Codex,
-Cursor, or Grok Build; stacks are optional (built-in fallbacks), one route
+or Grok Build; stacks are optional (built-in fallbacks), one route
 per agent. Examples: [`examples/`](examples/README.md).
 
 **Overkill for small tasks?** Scale the ceremony, never the gate — failing

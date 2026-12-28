@@ -1,4 +1,4 @@
-# Example: Grok Build + pstack
+# Example: Grok Build TUI + pstack
 
 > Illustrative walkthrough. Task and acceptance criteria: see
 > [examples/README.md](README.md).
@@ -43,7 +43,7 @@ Verifier-first, code review as its own step, judge ≥4/5 to ship.
 
    This is the finding that pays for the whole loop: tests were green,
    the spec axis caught an auth-scoping hole. Fixed + test + re-review.
-6. **Judge** — correctness 5, tests 5, simplicity 4, safety 5, docs 4.
+6. **Judge** — correctness 5, tests 5, maintainability 4, safety 5, docs 4.
 7. **Human packet + memory** — rule added: "Scope idempotency (and every
    cache key) from the authenticated principal, never request input."
 

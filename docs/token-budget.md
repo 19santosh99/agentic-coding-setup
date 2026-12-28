@@ -3,15 +3,15 @@
 Context is a budget, not a free good. Every file an agent always loads
 taxes every session; every sub-agent multiplies contexts per task.
 
-## Measured overhead (chars/4 estimate, Dec 21, 2026)
+## Measured overhead (chars/4 estimate, Dec 28, 2026)
 
 | Piece | ~Tokens | When paid |
 |---|---:|---|
-| AGENTS.md template | 580 | Every session |
-| CLAUDE.md template | 100 | Every session |
-| Master prompt | 2,100 | When pasted |
+| AGENTS.md template | 581 | Every session |
+| CLAUDE.md template | 101 | Every session |
+| Master prompt | 2,177 | When pasted |
 | Subagent definitions | 150–300 each | When spawned |
-| skills-stacks.md | 1,600 | When read |
+| skills-stacks.md | 1,817 | When read |
 | Installed skill metadata | 5,000–15,000 | Both stacks, until invoked |
 | Invoked skill body | 1,000–5,000 each | On use |
 

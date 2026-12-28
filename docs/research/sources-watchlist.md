@@ -14,9 +14,11 @@ changes the setup.
 - Anthropic: Claude Code docs + changelog, engineering blog, model releases
 - OpenAI: Codex docs + changelog, agents/SDK releases, model releases
 - agents.md standard, MCP spec + changelog
-- Google (Gemini CLI / Jules), Cursor, GitHub Copilot, Windsurf, Aider,
+- Google (Gemini CLI / Antigravity — Jules winds down Dec 31, 2026),
+  Grok Build (desktop app formerly Cursor; `@Build` since Dec 7, 2026),
+  GitHub Copilot, Windsurf, Aider,
   OpenHands, SWE-agent — changelogs and release notes
-- Labs/models: Meta, xAI (Grok Build), DeepSeek, Mistral, Qwen and any new
+- Labs/models: Meta, xAI, DeepSeek, Mistral, Qwen and any new
   frontier or open model with coding relevance — capability, context,
   pricing, tool-use changes
 - Workflow tooling: spec-driven dev (Spec Kit, Kiro), AI code review,
@@ -31,7 +33,7 @@ changes the setup.
   routes (Claude Code/Codex plugins, skills.sh). We route to it; a renamed
   skill or changed invocation rule breaks docs/skills-stacks.md.
 - cursor/plugins pstack + backnotprop/pstack mirror — version, playbooks,
-  principles, harness adapters (Cursor/Claude Code/Grok Build/Codex).
+  principles, harness adapters (Grok Build desktop/Claude Code/Grok TUI/Codex).
   Grok marketplace pin may lag upstream; note both versions.
 
 ## Tier 2 — reputable secondary (corroborate before adopting)
@@ -43,7 +45,7 @@ changes the setup.
 
 ## Tier 3 — community signal (discovery only)
 - X/Twitter: builders shipping agent workflows, setup threads, failure reports
-- Reddit: r/ClaudeAI, r/ChatGPTCoding, r/LocalLLaMA, r/cursor,
+- Reddit: r/ClaudeAI, r/ChatGPTCoding, r/LocalLLaMA,
   r/ExperiencedDevs, r/programming — real-world setups, costs, breakages
 - Instagram/YouTube/TikTok dev reels (like the @techie007.dev reel that
   seeded this repo) — extract the technique, verify it, never copy verbatim

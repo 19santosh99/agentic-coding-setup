@@ -14,6 +14,12 @@ npx skills add backnotprop/pstack   # optional second stack, editable mirror
 cd /path/to/payments-api && codex
 ```
 
+Pin model + effort explicitly — defaults move (checked Dec 2026):
+`codex exec --effort high` / `codex review --effort high`, or pin both in
+`.codex/config.toml` (see template). Note: automatic approval review for
+eligible `workspace-write` sessions (Codex >=0.180.0) approves *sandbox
+escalations* only — it is not the Step 5 code-review gate below.
+
 Codex reads the bootstrapped `AGENTS.md` automatically — loop rules,
 skill routing, and the declared `tdd` winner live there. Sandbox and
 approval guidance: [`templates/codex-config.md`](../templates/codex-config.md).
@@ -48,7 +54,7 @@ mechanism.
 
    Blocker fixed with the constraint; a concurrent-duplicate test added;
    re-review clean.
-6. **Judge** — correctness 5, tests 4, simplicity 4, safety 5, docs 4.
+6. **Judge** — correctness 5, tests 4, maintainability 4, safety 5, docs 4.
 7. **Human packet + memory** — packet below; AGENTS.md gains: "Uniqueness
    belongs in the database, not in check-then-insert code."
 

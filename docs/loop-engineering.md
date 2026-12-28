@@ -51,7 +51,7 @@ state file → each worthwhile finding gets an isolated worktree and a worker
 → verifier runs the gate → reviewer does Standards + Spec → judge scores →
 connectors open the PR and update the ticket → human reviews the packet and
 merges → memory step writes the lesson back. You designed it once; you
-prompted none of the steps. Same shape in Claude Code, Codex, Cursor, Grok —
+prompted none of the steps. Same shape in Claude Code, Codex, Grok Build —
 the primitives converged, so design the loop, not the tool incantation.
 
 Source: Addy Osmani, *Loop Engineering*,

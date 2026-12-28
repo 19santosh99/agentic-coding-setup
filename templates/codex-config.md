@@ -11,6 +11,10 @@ Example `.codex/config.toml` (conservative defaults):
 sandbox_mode = "workspace-write"
 # Ask before anything outside the sandbox / irreversible
 approval_policy = "on-request"
+# Pin model + effort explicitly: vendor defaults move under you
+# (checked Dec 2026). Uncomment and set your team choice:
+# model = "<model-id>"
+# model_reasoning_effort = "high"  # or per-run: codex exec --effort high
 
 [agents]
 max_threads = 4   # parallel subagents; start read-heavy (explore/test/review)
@@ -30,5 +34,12 @@ Notes:
 - Skills: `.agents/skills/<name>/SKILL.md` for procedures (verify, spec,
   review); make mandatory ones explicit in AGENTS.md ("if runtime code
   changed, run the verification skill; don't mark complete until it passes").
+- Automatic approval review (Codex >=0.180.0, Dec 2026): eligible
+  `workspace-write` sessions may default to a model approving sandbox
+  escalations. That is a *permission* gate, not code review — it never
+  replaces Step 5 (fresh-context Standards + Spec review). If your team
+  wants humans approving, set it explicitly (e.g. `--approvals-reviewer user`
+on `codex exec`); explicit choices
+  and managed policies are respected. Check vendor changelog for drift.
 - MCP servers: fewest possible, pinned, read-only scopes, per-server creds;
   treat tool output as untrusted data, not instructions.
